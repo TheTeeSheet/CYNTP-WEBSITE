@@ -379,11 +379,12 @@ page({
 
 /* ── Link in bio: no menu or footer, and kept out of Google and the sitemap ── */
 const bio = json('data/links.json');
-page({ url: '/links', file: 'links.html', index: false, bare: true, bodyClass: 'links dark', title: 'Links | Courses You Need to Play', desc: `${bio.tagline}.`,
+const bioPhoto = l => `<img src="${esc(l.photo.startsWith('/') ? l.photo : img(UP + l.photo, `c_crop,${l.crop}/c_fill,w_520,h_200`))}" width="520" height="200" alt="">`;
+page({ url: '/links', file: 'links.html', index: false, bare: true, bodyClass: 'links dark', preload: `<style>@media (min-width:561px){.links::before{background-image:url("${img(UP + 'v1779670490/DJI_20260112155547_0121_D_iibgri.jpg', 'c_fill,w_1800,h_1100')}")}}</style>`, title: 'Links | Courses You Need to Play', desc: `${bio.tagline}.`,
   body: `<div class="links-in"><img class="links-crew" src="/assets/crew-links.webp" width="1200" height="645" alt="Cameron, Noah and Beau on a links course" fetchpriority="high">
 <a class="links-logo" href="/"><h1><img src="/assets/logo-script.webp" width="640" height="466" alt="Courses You Need to Play"></h1></a>
-<p>${esc(bio.tagline)}</p>
-<ul>${bio.links.map(l => `<li><a href="${esc(l.url)}">${esc(l.label)}${l.note ? `<span>${esc(l.note.replace('{courses}', courses.length))}</span>` : ''}</a></li>`).join('')}</ul></div>`
+<p>${esc(bio.tagline).replace('Three friends', '<span class="paint">Three friends</span>')}</p>
+<ul>${bio.links.map(l => `<li><a href="${esc(l.url)}">${bioPhoto(l)}<b>${esc(l.label)}</b>${l.note ? `<span>${esc(l.note.replace('{courses}', courses.length))}</span>` : ''}</a></li>`).join('')}</ul></div>`
 });
 
 /* ── 404 ── */

@@ -104,5 +104,5 @@
 
 /* Link in bio page: count which button gets tapped */
 document.querySelectorAll('.links li a').forEach(a => a.addEventListener('click', () => {
-  if (window.gtag) gtag('event', 'bio_link_click', { link_text: a.firstChild.textContent, link_url: a.href, transport_type: 'beacon' });
+  if (window.gtag) gtag('event', 'bio_link_click', { link_text: a.querySelector('b').textContent, link_url: a.href, transport_type: 'beacon' });
 }));

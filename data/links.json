@@ -1,11 +1,42 @@
 {
  "tagline": "Three friends rating the best golf trips and courses",
  "links": [
-  { "label": "Destination Trip Guides", "url": "/cyntp-trips" },
-  { "label": "Every Course We've Played", "note": "{courses} rated", "url": "/cyntp-courses" },
-  { "label": "Join The Turn", "note": "Free weekly newsletter", "url": "/cyntp-turn#signup-h" },
-  { "label": "Watch on YouTube", "url": "https://www.youtube.com/@coursesyouneedtoplay" },
-  { "label": "Merch Shop", "url": "https://shop.coursesyouneedtoplay.com" },
-  { "label": "Work With Us", "url": "/cyntp-partner" }
+  {
+   "label": "Destination Trip Guides",
+   "url": "/cyntp-trips",
+   "photo": "v1777700314/DJI_20250118120703_0565_D_c43jpz.jpg",
+   "crop": "x_0.3,y_0.46,w_0.5,h_0.342"
+  },
+  {
+   "label": "Every Course We've Played",
+   "note": "{courses} rated",
+   "url": "/cyntp-courses",
+   "photo": "Screenshot_2025-09-23_at_9.03.38_AM_4_fcxok8.jpg",
+   "crop": "x_0.001,y_0.31,w_0.62,h_0.424"
+  },
+  {
+   "label": "Join The Turn",
+   "note": "Free weekly newsletter",
+   "url": "/cyntp-turn#signup-h",
+   "photo": "a078de99-8033-412b-b337-52c36d508aac.png",
+   "crop": "x_0.149,y_0.53,w_0.85,h_0.466"
+  },
+  {
+   "label": "Watch on YouTube",
+   "url": "https://www.youtube.com/@coursesyouneedtoplay",
+   "photo": "Screenshot_2026-04-23_at_11.28.46_PM_oqpgm6.png",
+   "crop": "x_0.1,y_0.31,w_0.62,h_0.424"
+  },
+  {
+   "label": "Merch Shop",
+   "url": "https://shop.coursesyouneedtoplay.com",
+   "photo": "/assets/links-merch.webp"
+  },
+  {
+   "label": "Work With Us",
+   "url": "/cyntp-partner",
+   "photo": "DSC02081_urgkwy.jpg",
+   "crop": "x_0.001,y_0.26,w_0.62,h_0.358"
+  }
  ]
 }
