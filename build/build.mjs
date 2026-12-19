@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { renderBody, esc, img, fixUrl } from './post-body.mjs';
+import { renderBody, imageId, esc, img, fixUrl } from './post-body.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -153,8 +153,11 @@ function destCard(c, n, level = 3) {
     <p class="meta">${[c.state !== c.name && c.state, TYPE[c.type], c.favorite && '<span class="fav">CYNTP Favorite</span>', !c.live && '<span class="soon-tag">Coming Soon</span>'].filter(Boolean).join(' · ')}</p></div>`;
   return `<li class="card tile${big ? ' lead' : ''}${c.live ? '' : ' soon'}" data-type="${c.type}">${c.live ? `<a href="/destinations/${c.slug}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
 }
+// Descriptions of The Turn photos live in data/image-alt.json, keyed by Cloudinary file name.
+const ALTS = json('data/image-alt.json');
+const altFor = (url, fallback) => ALTS[imageId(url)] || fallback;
 const postCard = (p, level = 3, lead = false) => `<li class="card story${lead ? ' lead' : ''}" data-type="${esc(p.category)}"><a href="/turn/${p.slug}">
-    ${pic(p.image, '', lead ? 1200 : 800, lead ? 800 : 534)}
+    ${pic(p.image, altFor(p.image, p.title), lead ? 1200 : 800, lead ? 800 : 534)}
     <div><h${level}>${esc(p.title)}</h${level}>
     <p>${esc(p.excerpt)}</p>
     <p class="meta">${esc(p.author)}, ${fmtDate(p.date)}</p></div></a></li>`;
@@ -178,7 +181,7 @@ page({
   preload: `<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" as="image" href="${poster}">\n`,
   body: `<section class="hero">
   <img src="${poster}" alt="" width="1600" height="900" fetchpriority="high">
-  <video muted loop playsinline preload="none" aria-hidden="true" data-src="${VID}q_auto:eco,c_limit,w_1280,ac_none/${VIDFILE}.mp4"></video>
+  <video muted loop playsinline preload="none" aria-hidden="true" data-src="${VID}q_auto:eco,c_limit,w_1280,ac_none/${VIDFILE}.mp4" data-webm="${VID}vc_vp9,q_auto:good,c_limit,w_1280,ac_none/${VIDFILE}.webm"></video>
   <div class="wrap hero-copy">
     <h1>Courses <br><span class="paint">You Need</span> To Play</h1>
     <p>Built by three guys who play too much golf and will tell you exactly what's worth your money.</p>
@@ -261,7 +264,7 @@ ${SIGNUP}`
 }
 
 /* ── Courses ── */
-const guideLink = (c, text) => c.guide && bySlug[c.guide] && isLive(bySlug[c.guide]) ? `<a href="/destinations/${c.guide}">${text}</a>` : text;
+const guideLink = (c, text) => c.post ? `<a href="/turn/${c.post}">${text}</a>` : c.guide && bySlug[c.guide] && isLive(bySlug[c.guide]) ? `<a href="/destinations/${c.guide}">${text}</a>` : text;
 const stars = r => Number(r).toFixed(1);
 const place = c => `${c.city}, ${c.state}`;
 page({
@@ -279,7 +282,7 @@ page({
   <p>${esc(t.why)}</p>
   ${c.guide ? `<p><a href="/destinations/${c.guide}">${esc(bySlug[c.guide].name)} guide</a></p>` : ''}</div></li>`; }).join('\n')}</ol></section></div>
 <section class="wrap block" id="all" aria-labelledby="every"><h2 id="every">Every Course We've Played</h2>
-<p class="list-note">Prices run from $ (cheap) to $$$$$ (save up). Linked courses have a destination guide.</p>
+<p class="list-note">Prices run from $ (cheap) to $$$$$ (save up). Tap a linked course to read more about it.</p>
 <form class="list-tools" role="search" onsubmit="return false"><div><label for="q">Search</label><input id="q" type="search" placeholder="Course or city" autocomplete="off"></div>
 <div><label for="state">State or country</label><select id="state"><option value="">All</option>${regions.map(r => `<option>${esc(r)}</option>`).join('')}</select></div></form>
 <p class="count" role="status">${courses.length} courses</p>
@@ -303,7 +306,7 @@ ${SIGNUP}`
 for (const p of posts) {
   const url = `/turn/${p.slug}`;
   const related = [...posts.filter(x => x.slug !== p.slug && x.category === p.category), ...posts.filter(x => x.slug !== p.slug && x.category !== p.category)].slice(0, 3);
-  let html = renderBody(p.body);
+  let html = renderBody(p.body, ALTS);
   if (p.adMid) { const parts = html.split('</p>'); parts.splice(Math.floor(parts.length / 2), 0, `</p><aside class="ad">${p.adMid}</aside><p>`); html = parts.join('</p>'); }
   page({
     url, file: `turn/${p.slug}.html`, active: '/cyntp-turn', type: 'article', lastmod: p.date,
@@ -314,7 +317,7 @@ for (const p of posts) {
 <header class="page-head"><p class="crumb"><a href="/cyntp-turn">The Turn</a></p><h1>${esc(p.title)}</h1>
 <p class="meta">By ${esc(p.author)} · <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.readTime ? ` · ${p.readTime} min read` : ''}</p>
 ${p.sponsored ? `<p class="disclosure">Sponsored. We made this post with ${esc(p.sponsoredBy || 'a brand partner')}.</p>` : ''}</header>
-${p.image ? pic(p.image, p.title, 1400, 788, { eager: true, cls: 'post-hero' }) : ''}
+${p.image ? pic(p.image, altFor(p.image, p.title), 1400, 788, { eager: true, cls: 'post-hero' }) : ''}
 <div class="prose">${html}</div>
 ${p.adEnd ? `<aside class="ad">${p.adEnd}</aside>` : ''}
 </article>
@@ -350,10 +353,10 @@ const PARTNERS = ['Peter Millar', 'TravisMathew', 'Johnnie-O', 'Melin', 'Tee Tim
 page({
   url: '/cyntp-partner', file: 'cyntp-partner.html', active: '/cyntp-partner',
   title: 'Partner With Us | Courses You Need to Play',
-  desc: 'Work with CYNTP on course features, hosted trips, gear and sponsorships. More than 300,000 golfers follow us to find their next trip.',
+  desc: 'Work with CYNTP on course features, hosted trips, gear and sponsorships. More than 340,000 golfers follow us to find their next trip.',
   schema: [{ '@type': 'WebPage', name: 'Partner with CYNTP', url: abs('/cyntp-partner'), publisher: ORG }],
-  body: `<section class="split dark-split"><div><h1>Work with us</h1><p>More than 300,000 golfers follow us to figure out where to play next. If you run a course, a resort or a golf brand, we should talk.</p>
-  <p>Most of our audience is on Instagram (about 226,000 followers) and TikTok (about 70,000), with longer trip videos on YouTube. They plan golf trips with their friends, and they message us asking where to go.</p>
+  body: `<section class="split dark-split"><div><h1>Work with us</h1><p>More than 340,000 golfers follow us to figure out where to play next. If you run a course, a resort or a golf brand, we should talk.</p>
+  <p>Most of them are on Instagram (about 240,000). Another 70,700 or so are on TikTok, 23,400 on Facebook and 8,000 on YouTube, where the longer trip videos go. About 2,000 get The Turn, our newsletter. They plan golf trips with their friends, and they message us asking where to go.</p>
   <p>We do course and resort features, destination trips, gear, and newsletter and video sponsorships.</p>
   <p><a class="btn" href="#contact">Get in touch</a></p></div>
   <img src="/assets/crew-peter-millar-1300.webp" srcset="/assets/crew-peter-millar-800.webp 800w, /assets/crew-peter-millar-1300.webp 1300w" sizes="(max-width: 900px) 100vw, 640px" width="1300" height="1397" alt="Cameron, Noah and Beau in Peter Millar on a links course" fetchpriority="high"></section>

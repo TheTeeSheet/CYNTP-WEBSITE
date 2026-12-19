@@ -11,7 +11,7 @@
   // Homepage video: only on bigger screens, never on data saver or reduced motion.
   const v = $('.hero video');
   if (v && matchMedia('(min-width: 800px) and (prefers-reduced-motion: no-preference)').matches && !navigator.connection?.saveData) {
-    addEventListener('load', () => { v.src = v.dataset.src; v.oncanplay = () => v.classList.add('on'); v.play().catch(() => {}); });
+    addEventListener('load', () => { v.src = v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : v.dataset.src; v.onerror = () => { v.onerror = null; v.src = v.dataset.src; v.play().catch(() => {}); }; v.oncanplay = () => v.classList.add('on'); v.play().catch(() => {}); });
   }
 
   // Card filters

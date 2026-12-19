@@ -220,9 +220,14 @@ export default {
         const q = path && url.pathname.startsWith('/blog-post') ? '' : url.search;
         return redirect(base + (path || url.pathname) + q);
       }
-      /* Guides we haven't written yet. Temporary, so search engines check back. */
+      /* Guides we haven't written yet. Browsers may only remember this 301 for an hour,
+         so nobody is stuck on the redirect once a guide goes live. */
       const soon = url.pathname.match(/^\/destinations\/([^/]+)$/);
-      if (soon && COMING_SOON.includes(soon[1])) return redirect(`${base}/cyntp-trips`, 302);
+      if (soon && COMING_SOON.includes(soon[1])) {
+        const r = redirect(`${base}/cyntp-trips`);
+        r.headers.set('Cache-Control', 'public, max-age=3600');
+        return r;
+      }
     }
 
     return handlePage(request, env, url);

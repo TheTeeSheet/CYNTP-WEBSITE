@@ -28,10 +28,14 @@ renderer.link = (href, title, text) => {
   const h = fixUrl(href);
   return `<a href="${esc(h.replace(/&amp;/g, '&'))}"${external(h) ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
 };
+const plain = s => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+export const imageId = url => decodeURIComponent(String(url || '').split('/').pop()).replace(/\.\w+$/, '');
+let alts = {};
 renderer.image = (href, title, text) =>
-  `<img src="${esc(img(href, 'c_limit,w_1200'))}" alt="${esc(text)}" loading="lazy" decoding="async">`;
+  `<img src="${esc(img(href, 'c_limit,w_1200'))}" alt="${esc(alts[imageId(href)] || plain(text))}" loading="lazy" decoding="async">`;
 
-export function renderBody(body) {
+export function renderBody(body, altText = {}) {
+  alts = altText;
   const md = String(body || '')
     .replace(/\[social((?:\s+\w+="[^"]*")*)\]/g, (_, a) => {
       const { url, caption, platform } = attrs(a);

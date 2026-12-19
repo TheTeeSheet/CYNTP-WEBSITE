@@ -15,13 +15,13 @@
   "slug": "palm-springs",
   "type": "desert",
   "line": "Desert golf in the Coachella Valley.",
-  "favorite": true
+  "favorite": false
  },
  {
   "slug": "sentryworld",
   "type": "resort",
   "line": "The flower hole. Need we say more.",
-  "favorite": true
+  "favorite": false
  },
  {
   "slug": "st-george",
@@ -33,7 +33,7 @@
   "slug": "tucson",
   "type": "desert",
   "line": "Desert golf at a fraction of Scottsdale.",
-  "favorite": true
+  "favorite": false
  },
  {
   "slug": "southern-ireland",
