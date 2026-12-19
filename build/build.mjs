@@ -380,8 +380,8 @@ page({
 /* ── Link in bio: no menu or footer, and kept out of Google and the sitemap ── */
 const bio = json('data/links.json');
 page({ url: '/links', file: 'links.html', index: false, bare: true, bodyClass: 'links dark', title: 'Links | Courses You Need to Play', desc: `${bio.tagline}.`,
-  body: `${pic(UP + 'v1779670490/DJI_20260112155547_0121_D_iibgri.jpg', '', 1400, 700, { eager: true })}
-<div class="links-in"><a class="links-logo" href="/"><img src="/assets/albi.webp" width="900" height="787" alt=""><h1>Courses You Need to Play</h1></a>
+  body: `<div class="links-in"><img class="links-crew" src="/assets/crew-links.webp" width="1200" height="645" alt="Cameron, Noah and Beau on a links course" fetchpriority="high">
+<a class="links-logo" href="/"><img src="/assets/logo.webp" width="55" height="48" alt=""><h1>Courses You Need to Play</h1></a>
 <p>${esc(bio.tagline)}</p>
 <ul>${bio.links.map(l => `<li><a href="${esc(l.url)}">${esc(l.label)}${l.note ? `<span>${esc(l.note.replace('{courses}', courses.length))}</span>` : ''}</a></li>`).join('')}</ul></div>`
 });
