@@ -179,6 +179,20 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
 .names{columns:4;column-gap:28px;font:800 clamp(22px,2vw,28px)/1.15 var(--display)}.names li{padding:7px 0;break-inside:avoid}
 .lost img{width:min(340px,70vw);background:none;margin-bottom:28px}
 
+/* Partner form */
+.band-form{background:var(--green);color:#fff}
+.contact-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px clamp(32px,6vw,96px);padding-block:clamp(52px,7vw,96px)}
+.contact-in h2+p{margin-top:18px;font-size:19px;max-width:26em}.band-form a{color:#fff}
+.inquiry{display:grid;gap:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.inquiry input,.inquiry select{border:0}
+textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;border-radius:0;background:#fff;color:#171c17;resize:vertical;display:block}
+.inquiry [aria-invalid=true]{outline:3px solid var(--gold);outline-offset:2px}
+.hint{font-size:15px;margin-top:8px;color:#dfe9e1}
+.inquiry button{justify-self:start;border:0;background:var(--gold);color:var(--ink);font-weight:700;font-size:18px;padding:15px 34px;cursor:pointer}
+.inquiry button:hover{background:#e8bb78}.inquiry button:disabled{opacity:.7;cursor:default}
+.sent{font:800 clamp(30px,3vw,42px)/1.1 var(--display)}
+.hp{position:absolute;left:-9999px}
+
 /* Newsletter */
 .signup{background:var(--green);color:#fff;overflow:hidden}
 .signup-in{display:grid;grid-template-columns:auto minmax(0,620px);gap:20px clamp(32px,5vw,80px);align-items:center;justify-content:center;padding-block:clamp(40px,5vw,72px)}
@@ -211,7 +225,7 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
   .site-header nav a{padding:13px 0;border-top:1px solid #353b34;font:800 26px/1.1 var(--display)}
   .site-header nav .quiet{margin:0;font:400 16px/1.4 "Libre Franklin",sans-serif}
   .tiles,.grid,.top10{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.lead>*{aspect-ratio:4/3}.tile.lead{grid-row:auto}
-  .story.lead a,.top10 li:first-child,.guide-sec,.split,.signup-in{grid-template-columns:1fr}
+  .contact-in,.story.lead a,.top10 li:first-child,.guide-sec,.split,.signup-in{grid-template-columns:1fr}
   .guide-sec>h2,#course-list h3{position:static}
   .split>div{padding:36px var(--pad)}.split>img{order:-1}
   .names{columns:2}
@@ -225,6 +239,7 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
   .tile>*,.tile.lead>*{aspect-ratio:5/4}
   .hero{min-height:min(88svh,740px)}.hero h1{font-size:clamp(70px,22.5vw,112px)}
   .photo-hero{min-height:440px}.photo-hero.tall{min-height:min(84svh,680px)}
+  .two{grid-template-columns:1fr}
   .filters{gap:0 15px}.filters button{font-size:16px}
   .rows li{grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px}
   .r-name{grid-column:1}.r-city{grid-column:1;grid-row:2;font-size:15px}.r-rate{grid-column:2;grid-row:1}.r-price{grid-column:3;grid-row:1;min-width:52px}

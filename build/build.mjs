@@ -346,7 +346,7 @@ page({
 });
 
 /* ── Partner ── */
-const PARTNERS = ['TravisMathew', 'Johnnie-O', 'Melin', 'Tee Times USA', 'Hidden Links', 'SentryWorld', 'Manors Golf', 'PlayGolf Myrtle Beach', 'Visit Williamsburg', 'GFiber', 'PGA Tour Superstore', 'Vessel', 'Golf Galaxy', 'LAB Putters', 'Callaway', 'Upper Deck Golf', 'Golfzon', 'Pursell Farms', 'Erin Hills', 'Evermore Resort'];
+const PARTNERS = ['Peter Millar', 'TravisMathew', 'Johnnie-O', 'Melin', 'Tee Times USA', 'Hidden Links', 'SentryWorld', 'Manors Golf', 'PlayGolf Myrtle Beach', 'Visit Williamsburg', 'GFiber', 'PGA Tour Superstore', 'Vessel', 'Golf Galaxy', 'LAB Putters', 'Callaway', 'Upper Deck Golf', 'Golfzon', 'Pursell Farms', 'Erin Hills', 'Evermore Resort'];
 page({
   url: '/cyntp-partner', file: 'cyntp-partner.html', active: '/cyntp-partner',
   title: 'Partner With Us | Courses You Need to Play',
@@ -357,9 +357,20 @@ page({
 <section class="wrap block about-story">
   <div class="prose"><p>Most of our audience is on Instagram (about 226,000 followers) and TikTok (about 70,000), with longer trip videos on YouTube. They plan golf trips with their friends, and they message us asking where to go.</p>
   <p>We do course and resort features, destination trips, gear, and newsletter and video sponsorships.</p>
-  <h2>Get in touch</h2>
-  <p>Email <a href="mailto:${site.email}?subject=Partnership">${site.email}</a> with who you are, what you have in mind, and a rough budget and timeline.</p></div>
-</section>
+  </div></section>
+<section class="band-form" id="contact" aria-labelledby="contact-h"><div class="wrap contact-in">
+  <div><h2 id="contact-h">Tell us what you have in mind</h2><p>It comes straight to the three of us. Rather email? We're at <a href="mailto:${site.email}?subject=Partnership">${site.email}</a>.</p></div>
+  <form class="inquiry" novalidate>
+    <div class="two"><div><label for="i-name">Your name</label><input id="i-name" name="name" autocomplete="name" maxlength="100" required></div>
+    <div><label for="i-email">Email</label><input id="i-email" name="email" type="email" autocomplete="email" maxlength="200" required></div></div>
+    <div class="two"><div><label for="i-company">Company or resort</label><input id="i-company" name="company" autocomplete="organization" maxlength="150" required></div>
+    <div><label for="i-type">What's it about?</label><select id="i-type" name="type"><option>Course or resort feature</option><option>Hosted trip or destination</option><option>Brand sponsorship</option><option>Gear or product</option><option>Something else</option></select></div></div>
+    <div><label for="i-message">The details</label><textarea id="i-message" name="message" rows="6" maxlength="4000" required aria-describedby="i-hint"></textarea><p id="i-hint" class="hint">A rough budget and timeline help us get back to you faster.</p></div>
+    <div class="hp" aria-hidden="true"><label for="i-site">Leave this empty</label><input id="i-site" name="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit">Send it</button>
+    <p class="form-msg" role="status"></p>
+  </form>
+</div></section>
 <section class="dark"><div class="wrap block"><h2>Who we've worked with</h2><ul class="names">${PARTNERS.map(p => `<li>${p}</li>`).join('')}</ul></div></section>`
 });
 

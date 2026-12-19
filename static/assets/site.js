@@ -66,6 +66,26 @@
     }
   }));
 
+  // Partner form
+  $$('.inquiry').forEach(f => f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = $('button', f), msg = $('.form-msg', f);
+    const bad = $$('[required]', f).filter(x => !x.value.trim() || (x.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim())));
+    $$('[required]', f).forEach(x => x.setAttribute('aria-invalid', bad.includes(x)));
+    if (bad.length) { msg.textContent = bad[0].type === 'email' && bad[0].value.trim() ? 'Check that email address and try again.' : 'Fill in the highlighted boxes and try again.'; bad[0].focus(); return; }
+    b.disabled = true; b.textContent = 'Sending'; msg.textContent = '';
+    try {
+      const r = await fetch('/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+      if (!r.ok) throw 0;
+      $$('.inquiry > :not(.form-msg)').forEach(x => { x.hidden = true; });
+      msg.className = 'form-msg sent'; msg.textContent = "Got it. We'll get back to you by email.";
+      if (window.gtag) gtag('event', 'generate_lead');
+    } catch {
+      b.disabled = false; b.textContent = 'Send it';
+      msg.innerHTML = 'That didn\'t send. Your message is still here, so try again, or email us at <a href="mailto:coursesyouneedtoplay@gmail.com">coursesyouneedtoplay@gmail.com</a>.';
+    }
+  }));
+
   // Photo viewer
   const groups = $$('[data-gallery]');
   if (groups.length && window.HTMLDialogElement) {

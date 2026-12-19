@@ -164,11 +164,51 @@ async function handlePage(request, env, url) {
   return addSecurityHeaders(new Response(page.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
 }
 
+/* Partner form: emails the crew. Needs Email Routing on for the domain and INQUIRY_TO verified in Cloudflare. */
+const INQUIRY_TO = 'coursesyouneedtoplay@gmail.com';
+const INQUIRY_FROM = { email: 'partners@coursesyouneedtoplay.com', name: 'CYNTP Partner Form' };
+
+async function handleInquiry(request, env) {
+  if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
+  const origin = request.headers.get('Origin');
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: 'Not allowed.' }, 403);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
+  if (!body || typeof body !== 'object') return json({ error: 'Invalid request.' }, 400);
+  if (body.website) return json({ success: true }); // only bots fill the hidden box
+
+  const line = (v, n) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
+  const q = {
+    name: line(body.name, 100), email: line(body.email, 200), company: line(body.company, 150),
+    type: line(body.type, 60), message: String(body.message ?? '').trim().slice(0, 4000),
+  };
+  if (!q.name || !q.company || !q.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.email)) return json({ error: 'Missing details.' }, 400);
+
+  /* Backup copy for 90 days, so nothing is lost if an email fails. */
+  try {
+    await env.CYNTP_DRAFTS_KV?.put(`inquiry:${new Date().toISOString()}`, JSON.stringify(q), { expirationTtl: 60 * 60 * 24 * 90 });
+  } catch (err) { console.error('Inquiry backup failed', err); }
+
+  if (!env.EMAIL) { console.error('EMAIL binding missing'); return json({ error: 'Not configured.' }, 503); }
+  try {
+    await env.EMAIL.send({
+      to: INQUIRY_TO, from: INQUIRY_FROM, replyTo: q.email,
+      subject: `Partner inquiry: ${q.company}`,
+      text: `${q.name} (${q.company})\n${q.email}\nAbout: ${q.type}\n\n${q.message}\n\nSent from the Partner page. Hit reply to answer ${q.name} directly.`,
+    });
+  } catch (err) {
+    console.error('Inquiry email failed', err.code || '', err.message);
+    return json({ error: 'Send failed.' }, 502);
+  }
+  return json({ success: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === '/subscribe') return handleSubscribe(request, env);
+    if (url.pathname === '/api/inquiry') return addSecurityHeaders(await handleInquiry(request, env));
     if (url.pathname.startsWith('/api/drafts')) return addSecurityHeaders(await handleDraftsAPI(request, env));
 
     if (request.method === 'GET' || request.method === 'HEAD') {
