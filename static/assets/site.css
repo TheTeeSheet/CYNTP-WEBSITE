@@ -65,6 +65,8 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
 .hero>div h1+p{margin-top:clamp(30px,3.4vw,50px)}
 .hero p{max-width:30em;margin:22px auto 0;text-wrap:balance;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
 .photo-hero h1~p{max-width:40em;margin-top:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.photo-hero.narrow h1~p{max-width:29em}
+.photo-hero.narrow::after{background:radial-gradient(ellipse 62% 74% at 14% 100%,rgba(10,14,10,.82),rgba(10,14,10,.62) 55%,rgba(10,14,10,0)),linear-gradient(to top,rgba(10,14,10,.6),rgba(10,14,10,0) 45%)}
 .photo-hero .crumb{margin-bottom:10px}.photo-hero .crumb a{color:#fff}
 
 .block{padding-block:clamp(52px,7vw,104px)}
@@ -250,7 +252,7 @@ textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;backg
   .tiles,.grid,.stories,.top10{grid-template-columns:1fr}.tile.lead{grid-column:auto}.tiles{gap:8px;margin-inline:calc(var(--pad)*-1)}
   .tile>*,.tile.lead>*{aspect-ratio:5/4}
   .hero{min-height:min(88svh,740px)}.hero h1{font-size:12.8vw}.hero h1 br{display:inline}
-  .photo-hero{min-height:440px}.photo-hero.tall{min-height:min(84svh,680px)}
+  .photo-hero{min-height:440px}.photo-hero.narrow{min-height:600px}.photo-hero.narrow::after{background:linear-gradient(to top,rgba(10,14,10,.95),rgba(10,14,10,.75) 38%,rgba(10,14,10,0) 62%)}.photo-hero.tall{min-height:min(84svh,680px)}
   .two{grid-template-columns:1fr}
   .filters{gap:0 15px}.filters button{font-size:16px}
   .rows li{grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px}

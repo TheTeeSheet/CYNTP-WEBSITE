@@ -161,9 +161,9 @@ const postCard = (p, level = 3, lead = false) => `<li class="card story${lead ? 
     <div><h${level}>${esc(p.title)}</h${level}>
     <p>${esc(p.excerpt)}</p>
     <p class="meta">${esc(p.author)}, ${fmtDate(p.date)}</p></div></a></li>`;
-// Full-width photo with the page title on it.
-const photoHero = (src, alt, inner, cls = '', w = 1800) => `<section class="photo-hero${cls}">
-  <picture><source media="(max-width: 700px)" srcset="${esc(img(src, 'c_fill,w_900,h_1000'))}">${pic(src, alt, w, Math.round(w * 0.5167), { eager: true })}</picture>
+// Full-width photo with the page title on it. crop/cropSmall pick a part of the photo (Cloudinary c_crop) for desktop and phones.
+const photoHero = (src, alt, inner, cls = '', w = 1800, { crop = '', cropSmall = '' } = {}) => `<section class="photo-hero${cls}">
+  <picture><source media="(max-width: 700px)" srcset="${esc(img(src, cropSmall + 'c_fill,w_900,h_1000'))}">${pic(src, alt, w, Math.round(w * 0.5167), { eager: true, t: `${crop}c_fill,w_${w},h_${Math.round(w * 0.5167)}` })}</picture>
   <div class="wrap">${inner}</div>
 </section>`;
 const filters = (label, opts) => `<div class="filters" role="group" aria-label="${label}">${[['all', 'All'], ...opts].map(([v, t], i) => `<button type="button" data-filter="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`;
@@ -273,8 +273,9 @@ page({
   desc: `Our 10 favorite golf courses, plus CYNTP ratings and prices for ${courseLine}.`,
   image: top10[0].image,
   schema: [{ '@type': 'ItemList', name: 'CYNTP Top 10 golf courses', url: abs('/cyntp-courses'), itemListElement: top10.map((t, i) => { const c = courseById[t.id]; return { '@type': 'ListItem', position: i + 1, item: { '@type': 'GolfCourse', name: courseName(c.name), image: img(t.image, 'c_fill,w_900,h_600'), address: place(c), review: { '@type': 'Review', author: ORG, reviewBody: t.why, reviewRating: { '@type': 'Rating', ratingValue: c.rating, bestRating: 10, worstRating: 1 } } } }; }) }],
-  body: `<div class="dark"><div class="wrap page-head"><h1>Courses</h1><p>We've played ${courseLine}. Here are our 10 favorites, followed by every one of them with our rating out of 10.</p></div>
-<section class="wrap block" aria-labelledby="top10"><h2 id="top10">Our Top 10</h2>
+  bodyClass: 'over',
+  body: `${photoHero(UP + 'Screenshot_2025-09-23_at_9.27.49_AM_wz4ios.jpg', 'Noah and his caddie walking up the 18th at Doonbeg in Ireland at sunset', `<h1>Courses</h1><p>We've played ${courseLine}. Here are our 10 favorites, followed by every one of them with our rating out of 10.</p>`, ' narrow', 2400, { crop: 'c_crop,x_0,y_620,w_2520,h_1302/', cropSmall: 'c_crop,x_1120,y_800,w_1019,h_1132/' })}
+<div class="dark"><section class="wrap block" aria-labelledby="top10"><h2 id="top10">Our Top 10</h2>
 <ol class="top10">${top10.map((t, i) => { const c = courseById[t.id]; return `<li>
   <div class="shot">${pic(t.image, t.alt, 900, 600, { eager: i === 0, t: 'q_auto:eco,c_fill,w_900,h_600' })}<p class="rating"><span class="sr">CYNTP rating </span>${stars(c.rating)}</p></div>
   <div><h3>${i + 1}. ${esc(courseName(c.name))}</h3>
@@ -356,7 +357,7 @@ page({
   desc: 'Work with CYNTP on course features, hosted trips, gear and sponsorships. More than 340,000 golfers follow us to find their next trip.',
   schema: [{ '@type': 'WebPage', name: 'Partner with CYNTP', url: abs('/cyntp-partner'), publisher: ORG }],
   body: `<section class="split dark-split"><div><h1>Work with us</h1><p>More than 340,000 golfers follow us to figure out where to play next. If you run a course, a resort or a golf brand, we should talk.</p>
-  <p>Most of them are on Instagram (about 240,000). Another 70,700 or so are on TikTok, 23,400 on Facebook and 8,000 on YouTube, where the longer trip videos go. About 2,000 get The Turn, our newsletter. They plan golf trips with their friends, and they message us asking where to go.</p>
+  <p>Most of them are on Instagram, and the rest are on TikTok, Facebook and YouTube, where our longer trip videos go. They plan golf trips with their friends, and they message us asking where to go. We also send a newsletter, The Turn.</p>
   <p>We do course and resort features, destination trips, gear, and newsletter and video sponsorships.</p>
   <p><a class="btn" href="#contact">Get in touch</a></p></div>
   <img src="/assets/crew-peter-millar-1300.webp" srcset="/assets/crew-peter-millar-800.webp 800w, /assets/crew-peter-millar-1300.webp 1300w" sizes="(max-width: 900px) 100vw, 640px" width="1300" height="1397" alt="Cameron, Noah and Beau in Peter Millar on a links course" fetchpriority="high"></section>
