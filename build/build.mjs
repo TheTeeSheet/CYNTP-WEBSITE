@@ -180,7 +180,7 @@ page({
   <img src="${poster}" alt="" width="1600" height="900" fetchpriority="high">
   <video muted loop playsinline preload="none" aria-hidden="true" data-src="${VID}q_auto:eco,c_limit,w_1280,ac_none/${VIDFILE}.mp4"></video>
   <div class="wrap hero-copy">
-    <h1>Courses You <br>Need To Play</h1>
+    <h1>Courses <br><span class="paint">You Need</span> To Play</h1>
     <p>Built by three guys who play too much golf and will tell you exactly what's worth your money.</p>
     <p><a class="btn" href="/cyntp-trips">See the destinations</a></p>
   </div>
