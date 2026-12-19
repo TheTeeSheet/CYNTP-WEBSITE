@@ -50,8 +50,8 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
 .hero::after,.photo-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,10,.9),rgba(10,14,10,.35) 45%,rgba(10,14,10,0) 75%)}
 .hero::after{background:linear-gradient(to top,rgba(10,14,10,.6),rgba(10,14,10,0) 70%)}
 .hero>div,.photo-hero>div{position:relative;z-index:1;width:100%;padding-block:110px clamp(32px,5vw,64px)}
-.hero h1{font:400 clamp(50px,6vw,92px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;white-space:nowrap}
-.hero h1 em{font-style:normal;color:var(--gold)}
+.hero h1{font:400 clamp(52px,7vw,108px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;white-space:nowrap}
+.hero h1 br{display:none}
 .hero p{max-width:30em;margin-top:22px;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
 .photo-hero h1~p{max-width:40em;margin-top:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
 .photo-hero .crumb{margin-bottom:10px}.photo-hero .crumb a{color:#fff}
@@ -238,7 +238,7 @@ textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;borde
 @media (max-width:600px){
   .tiles,.grid,.stories,.top10{grid-template-columns:1fr}.tile.lead{grid-column:auto}.tiles{gap:8px;margin-inline:calc(var(--pad)*-1)}
   .tile>*,.tile.lead>*{aspect-ratio:5/4}
-  .hero{min-height:min(88svh,740px)}.hero h1{font-size:8.6vw}
+  .hero{min-height:min(88svh,740px)}.hero h1{font-size:14.5vw}.hero h1 br{display:inline}
   .photo-hero{min-height:440px}.photo-hero.tall{min-height:min(84svh,680px)}
   .two{grid-template-columns:1fr}
   .filters{gap:0 15px}.filters button{font-size:16px}
