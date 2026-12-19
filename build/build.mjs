@@ -98,7 +98,7 @@ const GA = /^G-[A-Z0-9]+$/.test(site.ga4_id) ? `<script async src="https://www.g
 if (!GA) console.warn('! No GA4 ID in data/site.json, so the Analytics tag is off');
 
 const pages = [];
-function page({ url, file, title, desc, image, active, body, schema = [], crumbs, type = 'website', lastmod, preload = '', bodyClass = '', index = true }) {
+function page({ url, file, title, desc, image, active, body, schema = [], crumbs, type = 'website', lastmod, preload = '', bodyClass = '', index = true, bare = false }) {
   const canonical = abs(url);
   if (crumbs) schema.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(u) })) });
   write(file, `<!doctype html>
@@ -129,11 +129,11 @@ ${GA}
 ${schema.length ? ld({ '@context': 'https://schema.org', '@graph': schema }) : ''}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
-${header(active)}
+${bare ? '' : header(active)}
 <main id="main">
 ${body}
 </main>
-${FOOTER}
+${bare ? '' : FOOTER}
 <script src="${JS}" defer></script>
 </body>
 </html>
@@ -375,6 +375,15 @@ page({
   </form>
 </div></section>
 <section class="dark"><div class="wrap block"><h2>Some of the people we've worked with</h2><ul class="names">${PARTNERS.map(p => `<li>${p}</li>`).join('')}</ul></div></section>`
+});
+
+/* ── Link in bio: no menu or footer, and kept out of Google and the sitemap ── */
+const bio = json('data/links.json');
+page({ url: '/links', file: 'links.html', index: false, bare: true, bodyClass: 'links dark', title: 'Links | Courses You Need to Play', desc: `${bio.tagline}.`,
+  body: `${pic(UP + 'v1779670490/DJI_20260112155547_0121_D_iibgri.jpg', '', 1400, 700, { eager: true })}
+<div class="links-in"><a class="links-logo" href="/"><img src="/assets/albi.webp" width="900" height="787" alt=""><h1>Courses You Need to Play</h1></a>
+<p>${esc(bio.tagline)}</p>
+<ul>${bio.links.map(l => `<li><a href="${esc(l.url)}">${esc(l.label)}${l.note ? `<span>${esc(l.note.replace('{courses}', courses.length))}</span>` : ''}</a></li>`).join('')}</ul></div>`
 });
 
 /* ── 404 ── */

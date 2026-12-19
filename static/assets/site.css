@@ -262,3 +262,19 @@ textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;backg
   .foot-grid{gap:28px 20px}.foot-grid>div,.foot-dest{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.paint::after{animation:none}html{scroll-behavior:auto}.hero>video{display:none}.tile img{transition:none}}
+
+/* Link in bio page */
+.links{min-height:100svh;position:relative}
+.links main>img{position:absolute;inset:0 0 auto;width:100%;height:min(46svh,420px);object-fit:cover;-webkit-mask:linear-gradient(#000 20%,transparent);mask:linear-gradient(#000 20%,transparent);opacity:.6;background:none}
+.links-in{position:relative;width:min(100%,520px);margin-inline:auto;padding:clamp(20px,5svh,72px) 20px 40px;text-align:center}
+.links-logo{display:block;color:#fff;text-decoration:none}
+.links-logo img{width:clamp(104px,14svh,132px);margin-inline:auto;background:none}
+.links h1{font-size:min(8.2vw,46px);line-height:1;margin-top:12px}
+.links-in>p{margin:10px auto 0;max-width:24em;line-height:1.45;color:#fff;text-wrap:balance}
+.links ul{display:grid;gap:11px;margin-top:22px}
+.links li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:10px 20px;text-align:left;line-height:1.25;font-weight:700;color:#fff;text-decoration:none;background:rgba(15,19,15,.82);border:2px solid var(--gold);border-radius:var(--round);transition:background-color .2s,color .2s}
+.links li span{font-size:14px;font-weight:400;color:#d9dbd3;text-align:right}
+.links li a:active,.links li a:focus-visible{background:var(--gold);color:var(--ink)}
+.links li a:is(:active,:focus-visible) span{color:var(--ink)}
+@media (max-width:359px){.links li a{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.links li span{text-align:left}}
+@media (hover:hover){.links li a:hover{background:var(--gold);color:var(--ink)}.links li a:hover span{color:var(--ink)}}

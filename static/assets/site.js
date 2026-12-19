@@ -2,7 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   const btn = $('.menu-btn');
-  btn.addEventListener('click', () => {
+  btn?.addEventListener('click', () => {
     const open = document.body.classList.toggle('menu-open');
     btn.setAttribute('aria-expanded', open);
     btn.textContent = open ? 'Close' : 'Menu';
@@ -101,3 +101,8 @@
     d.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   }
 })();
+
+/* Link in bio page: count which button gets tapped */
+document.querySelectorAll('.links li a').forEach(a => a.addEventListener('click', () => {
+  if (window.gtag) gtag('event', 'bio_link_click', { link_text: a.firstChild.textContent, link_url: a.href, transport_type: 'beacon' });
+}));

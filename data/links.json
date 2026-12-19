@@ -1,0 +1,11 @@
+{
+ "tagline": "Three friends rating the best golf trips and courses",
+ "links": [
+  { "label": "Destination Trip Guides", "url": "/cyntp-trips" },
+  { "label": "Every Course We've Played", "note": "{courses} rated", "url": "/cyntp-courses" },
+  { "label": "Join The Turn", "note": "Free weekly newsletter", "url": "/cyntp-turn#signup-h" },
+  { "label": "Watch on YouTube", "url": "https://www.youtube.com/@coursesyouneedtoplay" },
+  { "label": "Merch Shop", "url": "https://shop.coursesyouneedtoplay.com" },
+  { "label": "Work With Us", "url": "/cyntp-partner" }
+ ]
+}
