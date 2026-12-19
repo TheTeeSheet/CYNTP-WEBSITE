@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CYNTP Admin — The Turn</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -724,7 +725,7 @@ function previewPost() {
 
   // Save to localStorage as preview temp
   localStorage.setItem('cyntp_preview_post', JSON.stringify(data));
-  window.open('../blog-post.html?preview=true', '_blank');
+  window.open('/admin/preview', '_blank');
   showToast('Opening preview...', 'success');
 }
 

@@ -1,3 +1,5 @@
+import { COMING_SOON, POSTS } from './build/generated/routes.mjs';
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
@@ -21,48 +23,6 @@ function json(body, status = 200) {
     status,
     headers: { 'Content-Type': 'application/json', ...CORS },
   });
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-async function handleDestinationPage(slug, request, env) {
-  const origin = new URL(request.url).origin;
-  const [templateRes, dataRes] = await Promise.all([
-    env.ASSETS.fetch(new Request(`${origin}/destinations/index.html`)),
-    env.ASSETS.fetch(new Request(`${origin}/destinations/data.json`)),
-  ]);
-
-  if (!templateRes.ok) return addSecurityHeaders(await env.ASSETS.fetch(request));
-
-  let html = await templateRes.text();
-  const fallbackOg = 'https://res.cloudinary.com/dak67vton/image/upload/v1777946912/OG_Image_enricy.jpg';
-  let title = 'Golf Destination Guide — CYNTP';
-  let desc = 'Golf destination guide coming soon.';
-  let ogImage = fallbackOg;
-  const canonical = `https://www.coursesyouneedtoplay.com/destinations/${slug}`;
-
-  if (dataRes.ok) {
-    const destinations = await dataRes.json().catch(() => []);
-    const dest = destinations.find(d => d.slug === slug);
-    if (dest) {
-      title = `${dest.name} Golf Trip Guide — CYNTP`;
-      desc = dest.meta_description || dest.tagline || title;
-      ogImage = dest.hero_image || fallbackOg;
-    }
-  }
-
-  html = html
-    .replace(/__META_TITLE__/g, escapeHtml(title))
-    .replace(/__META_DESC__/g, escapeHtml(desc))
-    .replace(/__META_OG_IMAGE__/g, ogImage)
-    .replace(/__META_CANONICAL__/g, canonical)
-    .replace(/__DEST_SLUG__/g, slug);
-
-  return addSecurityHeaders(new Response(html, {
-    headers: { 'Content-Type': 'text/html; charset=utf-8' },
-  }));
 }
 
 async function handleDraftsAPI(request, env) {
@@ -150,51 +110,81 @@ async function handleSubscribe(request, env) {
           }),
         }
       );
-      if (!res.ok) {
-        const err = await res.text().catch(() => '');
-        console.error('Beehiiv error', res.status, err);
-      }
+      if (res.ok) return addSecurityHeaders(json({ success: true }));
+      console.error('Beehiiv error', res.status, await res.text().catch(() => ''));
     } catch (err) {
       console.error('Beehiiv fetch failed', err);
     }
-    return addSecurityHeaders(json({ success: true }));
+    return addSecurityHeaders(json({ error: 'Signup failed.' }, 502));
   }
 
-  /* ── Fallback: KV + console log ──────────────────────────────────────── */
-  console.log('EMAIL_CAPTURE:', email);
-  if (env.EMAIL_CAPTURE_KV) {
-    try {
-      const key = `email:${Date.now()}:${email}`;
-      await env.EMAIL_CAPTURE_KV.put(key, email, { expirationTtl: 60 * 60 * 24 * 365 });
-    } catch (err) {
-      console.error('KV write failed', err);
-    }
+  /* ── Fallback: KV ────────────────────────────────────────────────────── */
+  if (!env.EMAIL_CAPTURE_KV) {
+    console.error('Newsletter signup is not configured');
+    return addSecurityHeaders(json({ error: 'Signup is not configured.' }, 503));
   }
-
+  try {
+    const key = `email:${Date.now()}:${email}`;
+    await env.EMAIL_CAPTURE_KV.put(key, email, { expirationTtl: 60 * 60 * 24 * 365 });
+  } catch (err) {
+    console.error('KV write failed', err);
+    return addSecurityHeaders(json({ error: 'Signup failed.' }, 502));
+  }
   return addSecurityHeaders(json({ success: true }));
 }
 
+const HOST = 'coursesyouneedtoplay.com';
+
+const redirect = (to, status = 301) => new Response(null, { status, headers: { Location: to } });
+
+/* Old addresses and the one place each should go. Returns null when the path is already right. */
+function cleanPath(url) {
+  let p = url.pathname;
+  if (p === '/blog-post' || p === '/blog-post.html') {
+    const slug = url.searchParams.get('slug') || '';
+    return POSTS.includes(slug) ? `/turn/${slug}` : slug ? null : '/cyntp-turn';
+  }
+  if (p.startsWith('/admin')) return null;
+  p = p.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  if (p !== '/') p = p.replace(/\/+$/, '') || '/';
+  const moved = { '/blog': '/cyntp-turn', '/turn': '/cyntp-turn', '/destinations': '/cyntp-trips', '/contact': '/cyntp-partner' };
+  p = moved[p] || p;
+  return p === url.pathname ? null : p;
+}
+
+async function handlePage(request, env, url) {
+  const res = await env.ASSETS.fetch(request);
+  if (res.status !== 404) {
+    const out = addSecurityHeaders(res);
+    if (url.pathname.startsWith('/assets/') && res.ok) out.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    if (url.hostname !== HOST || /^\/(admin|_posts)/.test(url.pathname)) out.headers.set('X-Robots-Tag', 'noindex');
+    return out;
+  }
+  const page = await env.ASSETS.fetch(new Request(`${url.origin}/404`));
+  return addSecurityHeaders(new Response(page.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+}
+
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/subscribe') {
-      return handleSubscribe(request, env);
-    }
+    if (url.pathname === '/subscribe') return handleSubscribe(request, env);
+    if (url.pathname.startsWith('/api/drafts')) return addSecurityHeaders(await handleDraftsAPI(request, env));
 
-    if (url.pathname.startsWith('/api/drafts')) {
-      return addSecurityHeaders(await handleDraftsAPI(request, env));
-    }
-
-    if (url.pathname.startsWith('/destinations/')) {
-      const rawSlug = url.pathname.slice('/destinations/'.length).replace(/\/$/, '');
-      if (rawSlug && !rawSlug.includes('.')) {
-        const slug = rawSlug.replace(/[^a-z0-9-]/g, '');
-        if (slug) return handleDestinationPage(slug, request, env);
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      /* One host, https, one clean path, in a single hop. */
+      const ours = url.hostname === HOST || url.hostname.endsWith('.' + HOST);
+      const base = ours ? `https://${HOST}` : url.origin;
+      const path = cleanPath(url);
+      if ((ours && url.origin !== base) || path) {
+        const q = path && url.pathname.startsWith('/blog-post') ? '' : url.search;
+        return redirect(base + (path || url.pathname) + q);
       }
+      /* Guides we haven't written yet. Temporary, so search engines check back. */
+      const soon = url.pathname.match(/^\/destinations\/([^/]+)$/);
+      if (soon && COMING_SOON.includes(soon[1])) return redirect(`${base}/cyntp-trips`, 302);
     }
 
-    /* Pass everything else through to static assets */
-    return addSecurityHeaders(await env.ASSETS.fetch(request));
+    return handlePage(request, env, url);
   },
 };

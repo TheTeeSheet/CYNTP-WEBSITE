@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# AI crawlers — allow full access for citation/training
+# AI crawlers: full access for citation/training
 User-agent: GPTBot
 Allow: /
 
@@ -51,4 +51,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://www.coursesyouneedtoplay.com/sitemap.xml
+Sitemap: https://coursesyouneedtoplay.com/sitemap.xml

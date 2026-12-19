@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Post preview | CYNTP</title><link rel="stylesheet" href="/assets/site.css"></head>
+<body><main><article class="post"><header class="page-head"><p class="disclosure">Preview only. This post is not published.</p><h1 id="t"></h1><p class="meta" id="m"></p></header><img id="i" class="post-hero" alt="" hidden><div class="prose" id="b">Nothing to preview. Open this from the admin page.</div></article></main>
+<script type="module">
+import { renderBody, img } from './post-body.mjs';
+const p = JSON.parse(localStorage.getItem('cyntp_preview_post') || 'null');
+if (p) {
+  t.textContent = p.title; m.textContent = `By ${p.author || 'CYNTP'} · ${p.date || ''}`;
+  if (p.image) { i.src = img(p.image, 'c_fill,w_1400,h_788'); i.hidden = false; }
+  b.innerHTML = renderBody(p.body);
+}
+</script></body></html>
