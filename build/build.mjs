@@ -352,12 +352,11 @@ page({
   title: 'Partner With Us | Courses You Need to Play',
   desc: 'Work with CYNTP on course features, hosted trips, gear and sponsorships. More than 300,000 golfers follow us to find their next trip.',
   schema: [{ '@type': 'WebPage', name: 'Partner with CYNTP', url: abs('/cyntp-partner'), publisher: ORG }],
-  bodyClass: 'over',
-  body: `${photoHero(UP + 'v1775978633/Screenshot_2025-09-23_at_9.27.09_AM_2_plhxci.jpg', 'Hitting a shot at sunset beside the ocean', `<h1>Work with us</h1><p>More than 300,000 golfers follow us to figure out where to play next. If you run a course, a resort or a golf brand, we should talk.</p>`)}
-<section class="wrap block about-story">
-  <div class="prose"><p>Most of our audience is on Instagram (about 226,000 followers) and TikTok (about 70,000), with longer trip videos on YouTube. They plan golf trips with their friends, and they message us asking where to go.</p>
+  body: `<section class="split dark-split"><div><h1>Work with us</h1><p>More than 300,000 golfers follow us to figure out where to play next. If you run a course, a resort or a golf brand, we should talk.</p>
+  <p>Most of our audience is on Instagram (about 226,000 followers) and TikTok (about 70,000), with longer trip videos on YouTube. They plan golf trips with their friends, and they message us asking where to go.</p>
   <p>We do course and resort features, destination trips, gear, and newsletter and video sponsorships.</p>
-  </div></section>
+  <p><a class="btn" href="#contact">Get in touch</a></p></div>
+  <img src="/assets/crew-peter-millar-1300.webp" srcset="/assets/crew-peter-millar-800.webp 800w, /assets/crew-peter-millar-1300.webp 1300w" sizes="(max-width: 900px) 100vw, 640px" width="1300" height="1733" alt="Cameron, Noah and Beau in Peter Millar on a links course" fetchpriority="high"></section>
 <section class="band-form" id="contact" aria-labelledby="contact-h"><div class="wrap contact-in">
   <div><h2 id="contact-h">Tell us what you have in mind</h2><p>It comes straight to the three of us. Rather email? We're at <a href="mailto:${site.email}?subject=Partnership">${site.email}</a>.</p></div>
   <form class="inquiry" novalidate>
