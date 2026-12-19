@@ -379,12 +379,19 @@ page({
 
 /* ── Link in bio: no menu or footer, and kept out of Google and the sitemap ── */
 const bio = json('data/links.json');
-const bioPhoto = l => `<img src="${esc(l.photo.startsWith('/') ? l.photo : img(UP + l.photo, `c_crop,${l.crop}/c_fill,w_520,h_200`))}" width="520" height="200" alt="">`;
-page({ url: '/links', file: 'links.html', index: false, bare: true, bodyClass: 'links dark', preload: `<style>@media (min-width:561px){.links::before{background-image:url("${img(UP + 'v1779670490/DJI_20260112155547_0121_D_iibgri.jpg', 'c_fill,w_1800,h_1100')}")}}</style>`, title: 'Links | Courses You Need to Play', desc: `${bio.tagline}.`,
-  body: `<div class="links-in"><img class="links-crew" src="/assets/crew-links.webp" width="1200" height="645" alt="Cameron, Noah and Beau on a links course" fetchpriority="high">
+const bioPhoto = l => `<img src="${esc(l.photo.startsWith('/') ? l.photo : img(UP + l.photo, `c_crop,${l.crop}/c_fill,w_1120,h_400`))}" width="1120" height="400" alt="">`;
+const ICON = {
+  Instagram: '<path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7Zm0 2.3A4.7 4.7 0 0 0 2.300 7v10A4.700 4.700 0 0 0 7 21.700h10a4.700 4.700 0 0 0 4.700-4.700V7A4.700 4.700 0 0 0 17 2.300ZM12 5.800a6.200 6.200 0 1 1 0 12.400 6.200 6.200 0 0 1 0-12.400Zm0 2.300a3.900 3.900 0 1 0 0 7.800 3.900 3.900 0 0 0 0-7.800ZM18.400 4.200a1.450 1.450 0 1 1 0 2.900 1.450 1.450 0 0 1 0-2.900Z"/>',
+  TikTok: '<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
+  YouTube: '<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
+  X: '<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>',
+};
+page({ url: '/links', file: 'links.html', index: false, bare: true, bodyClass: 'links dark', title: 'Links | Courses You Need to Play', desc: `${bio.tagline}.`,
+  body: `<div class="links-in"><img class="links-crew" src="/assets/crew-links.webp" width="1200" height="920" alt="Cameron, Noah and Beau on a links course" fetchpriority="high">
+<nav class="links-social" aria-label="Follow us">${Object.entries(site.social).filter(([n]) => ICON[n]).map(([n, u]) => `<a href="${esc(u)}" aria-label="${n}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${ICON[n]}</svg></a>`).join('')}</nav>
 <a class="links-logo" href="/"><h1><img src="/assets/logo-script.webp" width="640" height="466" alt="Courses You Need to Play"></h1></a>
 <p>${esc(bio.tagline).replace('Three friends', '<span class="paint">Three friends</span>')}</p>
-<ul>${bio.links.map(l => `<li><a href="${esc(l.url)}">${bioPhoto(l)}<b>${esc(l.label)}</b>${l.note ? `<span>${esc(l.note.replace('{courses}', courses.length))}</span>` : ''}</a></li>`).join('')}</ul></div>`
+<ul>${bio.links.map(l => `<li><a href="${esc(l.url)}"${l.main ? ' class="main"' : ''}>${bioPhoto(l)}<b>${esc(l.label)}<i aria-hidden="true"></i></b>${l.note ? `<span>${esc(l.note.replace('{courses}', courses.length))}</span>` : ''}</a></li>`).join('')}</ul></div>`
 });
 
 /* ── 404 ── */

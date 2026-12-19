@@ -103,6 +103,6 @@
 })();
 
 /* Link in bio page: count which button gets tapped */
-document.querySelectorAll('.links li a').forEach(a => a.addEventListener('click', () => {
-  if (window.gtag) gtag('event', 'bio_link_click', { link_text: a.querySelector('b').textContent, link_url: a.href, transport_type: 'beacon' });
+document.querySelectorAll('.links li a, .links-social a').forEach(a => a.addEventListener('click', () => {
+  if (window.gtag) gtag('event', 'bio_link_click', { link_text: a.getAttribute('aria-label') || a.querySelector('b').textContent, link_url: a.href, transport_type: 'beacon' });
 }));
