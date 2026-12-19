@@ -83,7 +83,7 @@ const FOOTER = `<footer class="site-footer">
   <p class="wrap foot-legal">&copy; ${new Date().getFullYear()} Sharp Golf LLC</p>
 </footer>`;
 
-const SIGNUP = `<section class="signup" aria-labelledby="signup-h"><div class="wrap signup-in">
+const SIGNUP = `<section class="signup" aria-labelledby="signup-h"><img class="signup-bg" src="${img('https://res.cloudinary.com/dak67vton/image/upload/v1779670542/DJI_20260112155715_0125_D_sn5dc5.jpg', 'q_auto:eco,c_fill,w_1600,h_700')}" width="1600" height="700" alt="" loading="lazy" decoding="async"><div class="wrap signup-in">
   <img class="albi" src="/assets/albi.webp" width="900" height="787" alt="" loading="lazy">
   <div><h2 id="signup-h">Get our top 6 golf trips</h2><p>Sign up and we'll send them right over. After that, you'll get new trips and course reviews by email.</p>
   <form class="signup-form" action="${site.newsletter}" data-fallback="${site.newsletter}" novalidate>
