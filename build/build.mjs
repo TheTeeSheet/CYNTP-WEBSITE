@@ -370,7 +370,7 @@ page({
     <p class="form-msg" role="status"></p>
   </form>
 </div></section>
-<section class="dark"><div class="wrap block"><h2>Who we've worked with</h2><ul class="names">${PARTNERS.map(p => `<li>${p}</li>`).join('')}</ul></div></section>`
+<section class="dark"><div class="wrap block"><h2>Some of the people we've worked with</h2><ul class="names">${PARTNERS.map(p => `<li>${p}</li>`).join('')}</ul></div></section>`
 });
 
 /* ── 404 ── */
