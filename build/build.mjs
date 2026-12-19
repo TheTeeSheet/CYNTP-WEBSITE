@@ -357,7 +357,7 @@ page({
   desc: 'Work with CYNTP on course features, hosted trips, gear and sponsorships. More than 340,000 golfers follow us to find their next trip.',
   schema: [{ '@type': 'WebPage', name: 'Partner with CYNTP', url: abs('/cyntp-partner'), publisher: ORG }],
   body: `<section class="split dark-split"><div><h1>Work with us</h1><p>More than 340,000 golfers follow us to figure out where to play next. If you run a course, a resort or a golf brand, we should talk.</p>
-  <p>Most of them are on Instagram, and the rest are on TikTok, Facebook and YouTube, where our longer trip videos go. They plan golf trips with their friends, and they message us asking where to go. We also send a newsletter, The Turn.</p>
+  <p>They're planning golf trips with their friends, and they message us all the time asking where to go. We also send a newsletter, The Turn.</p>
   <p>We do course and resort features, destination trips, gear, and newsletter and video sponsorships.</p>
   <p><a class="btn" href="#contact">Get in touch</a></p></div>
   <img src="/assets/crew-peter-millar-1300.webp" srcset="/assets/crew-peter-millar-800.webp 800w, /assets/crew-peter-millar-1300.webp 1300w" sizes="(max-width: 900px) 100vw, 640px" width="1300" height="1397" alt="Cameron, Noah and Beau in Peter Millar on a links course" fetchpriority="high"></section>
