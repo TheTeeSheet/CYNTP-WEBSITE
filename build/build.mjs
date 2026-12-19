@@ -150,7 +150,7 @@ function destCard(c, n, level = 3) {
   const inner = `${pic(c.hero_image, `${c.name}, ${c.state}`, big ? 1200 : 800, big ? 900 : 600)}
     <div class="tile-text"><h${level}>${esc(c.name)}</h${level}>
     <p>${esc(c.line)}</p>
-    <p class="meta">${[c.state !== c.name && c.state, TYPE[c.type], c.favorite && '<span class="fav">CYNTP Favorite</span>', !c.live && 'Coming Soon'].filter(Boolean).join(' · ')}</p></div>`;
+    <p class="meta">${[c.state !== c.name && c.state, TYPE[c.type], c.favorite && '<span class="fav">CYNTP Favorite</span>', !c.live && '<span class="soon-tag">Coming Soon</span>'].filter(Boolean).join(' · ')}</p></div>`;
   return `<li class="card tile${big ? ' lead' : ''}${c.live ? '' : ' soon'}" data-type="${c.type}">${c.live ? `<a href="/destinations/${c.slug}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
 }
 const postCard = (p, level = 3, lead = false) => `<li class="card story${lead ? ' lead' : ''}" data-type="${esc(p.category)}"><a href="/turn/${p.slug}">
