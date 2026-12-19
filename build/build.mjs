@@ -159,8 +159,8 @@ const postCard = (p, level = 3, lead = false) => `<li class="card story${lead ? 
     <p>${esc(p.excerpt)}</p>
     <p class="meta">${esc(p.author)}, ${fmtDate(p.date)}</p></div></a></li>`;
 // Full-width photo with the page title on it.
-const photoHero = (src, alt, inner, cls = '') => `<section class="photo-hero${cls}">
-  <picture><source media="(max-width: 700px)" srcset="${esc(img(src, 'c_fill,w_900,h_1000'))}">${pic(src, alt, 1800, 930, { eager: true })}</picture>
+const photoHero = (src, alt, inner, cls = '', w = 1800) => `<section class="photo-hero${cls}">
+  <picture><source media="(max-width: 700px)" srcset="${esc(img(src, 'c_fill,w_900,h_1000'))}">${pic(src, alt, w, Math.round(w * 0.5167), { eager: true })}</picture>
   <div class="wrap">${inner}</div>
 </section>`;
 const filters = (label, opts) => `<div class="filters" role="group" aria-label="${label}">${[['all', 'All'], ...opts].map(([v, t], i) => `<button type="button" data-filter="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`;
@@ -295,7 +295,7 @@ page({
   desc: 'Course reviews, trip recaps and places we want to play next, written by Cameron, Noah and Beau.', image: posts[0]?.image, lastmod: posts[0]?.date,
   schema: [{ '@type': 'Blog', name: 'The Turn', url: abs('/cyntp-turn'), publisher: ORG, blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: abs('/turn/' + p.slug), datePublished: p.date })) }],
   bodyClass: 'over',
-  body: `${photoHero(posts.find(p => p.slug.includes('new-zealand'))?.image || posts[0].image, 'Clifftop fairways at Cape Kidnappers in New Zealand', `<h1>The Turn</h1><p>Course reviews, trip recaps and places we can't stop thinking about.</p>`)}
+  body: `${photoHero(UP + 'v1779670490/DJI_20260112155547_0121_D_iibgri.jpg', 'Clifftop green above the Caribbean at Teeth of the Dog in the Dominican Republic', `<h1>The Turn</h1><p>Course reviews, trip recaps and places we can't stop thinking about.</p>`, '', 2400)}
 <section class="wrap block" data-filterable>${filters('Filter posts', usedCats.map(c => [c, CATEGORY[c] + 's']))}
 <ul class="stories">${posts.map((p, i) => postCard(p, 2, i === 0)).join('\n')}</ul></section>
 ${SIGNUP}`
