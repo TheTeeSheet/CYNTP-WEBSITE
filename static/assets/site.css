@@ -178,8 +178,8 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
 
 /* Newsletter */
 .signup{background:var(--green);color:#fff;overflow:hidden}
-.signup-in{display:grid;grid-template-columns:1fr 1.1fr;gap:24px clamp(24px,5vw,88px);align-items:center;padding-block:clamp(40px,5vw,72px)}
-.signup .albi{width:min(100%,520px);background:none;justify-self:center}
+.signup-in{display:grid;grid-template-columns:auto minmax(0,620px);gap:20px clamp(32px,5vw,80px);align-items:center;justify-content:center;padding-block:clamp(40px,5vw,72px)}
+.signup .albi{width:clamp(190px,18vw,250px);background:none}
 .signup p{margin-top:14px;max-width:32em;font-size:19px;line-height:1.5}
 .signup label{margin-top:24px}
 .field{display:flex;max-width:520px}.field input{border:0;min-width:0}
@@ -214,7 +214,7 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
   .names{columns:2}
   .facts{grid-template-columns:1fr 1fr;gap:22px}
   #course-list section{grid-template-columns:1fr}
-  .signup .albi{width:min(64vw,300px)}
+  .signup .albi{width:130px}.signup-in{justify-content:stretch}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:600px){
