@@ -52,7 +52,8 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
 .hero>div,.photo-hero>div{position:relative;z-index:1;width:100%;padding-block:110px clamp(32px,5vw,64px)}
 .hero h1{font:400 clamp(52px,7vw,108px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;white-space:nowrap}
 .hero h1 br{display:none}
-.hero p{max-width:30em;margin-top:22px;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.hero>div{text-align:center}
+.hero p{max-width:30em;margin:22px auto 0;text-wrap:balance;font-size:clamp(18px,1.6vw,22px);line-height:1.45}
 .photo-hero h1~p{max-width:40em;margin-top:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
 .photo-hero .crumb{margin-bottom:10px}.photo-hero .crumb a{color:#fff}
 
