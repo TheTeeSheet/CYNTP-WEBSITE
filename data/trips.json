@@ -2,121 +2,121 @@
  {
   "slug": "big-cedar-lodge",
   "type": "resort",
-  "line": "Six courses in the Ozarks, built by the guy behind Bass Pro.",
+  "line": "Bass Pro's golf resort in the Ozarks.",
   "favorite": true
  },
  {
   "slug": "gamble-sands",
   "type": "resort",
-  "line": "Two wide, firm courses above the Columbia River.",
+  "line": "The best new public course in America.",
   "favorite": true
  },
  {
   "slug": "palm-springs",
   "type": "desert",
-  "line": "Mountain views and Pete Dye in the Coachella Valley.",
+  "line": "Desert golf in the Coachella Valley.",
   "favorite": true
  },
  {
   "slug": "sentryworld",
   "type": "resort",
-  "line": "Home of the Flower Hole and the best conditions we've seen.",
+  "line": "The flower hole. Need we say more.",
   "favorite": true
  },
  {
   "slug": "st-george",
   "type": "desert",
-  "line": "Red rock, black lava and cliff-edge golf.",
+  "line": "Red rock. Black lava. Zero bad holes.",
   "favorite": true
  },
  {
   "slug": "tucson",
   "type": "desert",
-  "line": "Six courses for a fraction of what Scottsdale costs.",
+  "line": "Desert golf at a fraction of Scottsdale.",
   "favorite": true
  },
  {
   "slug": "southern-ireland",
   "type": "links",
-  "line": "Six courses in five days on the Atlantic coast.",
+  "line": "The trip every American golfer should take at least once.",
   "favorite": false
  },
  {
   "slug": "dominican-republic",
   "type": "beach",
-  "line": "Teeth of the Dog, plus three more worth the flight.",
+  "line": "Teeth of the Dog. Enough said.",
   "favorite": false
  },
  {
   "slug": "evermore",
   "type": "resort",
-  "line": "Two Nicklaus courses next door to Disney.",
+  "line": "Two Jack Nicklaus courses next to Disney.",
   "favorite": false
  },
  {
   "slug": "gulf-shores",
   "type": "beach",
-  "line": "Four good rounds on Alabama's Gulf Coast.",
+  "line": "Alabama's best kept golf secret.",
   "favorite": false
  },
  {
   "slug": "grand-traverse-resort",
   "type": "resort",
-  "line": "Three courses on one property in Traverse City.",
+  "line": "Three courses, plus a casino five minutes down the road.",
   "favorite": false
  },
  {
   "slug": "hammock-beach",
   "type": "beach",
-  "line": "Ocean golf in Palm Coast, with St. Augustine up the road.",
+  "line": "A Florida resort trip worth every penny.",
   "favorite": false
  },
  {
   "slug": "hilton-head",
   "type": "beach",
-  "line": "Salt marsh, live oaks and Lowcountry golf.",
+  "line": "Lowcountry golf at its finest.",
   "favorite": false
  },
  {
   "slug": "las-vegas",
   "type": "desert",
-  "line": "Desert golf in the morning. The rest is up to you.",
+  "line": "Golf in the desert. Everything else after dark.",
   "favorite": false
  },
  {
   "slug": "miami",
   "type": "parkland",
-  "line": "Doral and the Blue Monster.",
+  "line": "PGA Tour golf. South Beach energy.",
   "favorite": false
  },
  {
   "slug": "myrtle-beach",
   "type": "beach",
-  "line": "More golf than you could play in a month.",
+  "line": "The golf capital of the East Coast.",
   "favorite": false
  },
  {
   "slug": "orlando",
   "type": "parkland",
-  "line": "Resort golf, no theme park ticket required.",
+  "line": "Skip the theme parks.",
   "favorite": false
  },
  {
   "slug": "pursell-farms",
   "type": "resort",
-  "line": "FarmLinks, in the middle of nowhere in Sylacauga.",
+  "line": "Hidden gem of the South.",
   "favorite": false
  },
  {
   "slug": "scottsdale",
   "type": "desert",
-  "line": "The desert trip everybody's group chat talks about.",
+  "line": "Buddy trip stories you'll tell forever.",
   "favorite": false
  },
  {
   "slug": "williamsburg",
   "type": "parkland",
-  "line": "Four rounds and some of the best value we've found.",
+  "line": "The best price-to-quality ratio of any trip we've been on.",
   "favorite": false
  },
  {

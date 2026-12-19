@@ -64,7 +64,7 @@ const NAV = [['/cyntp-trips', 'Destinations'], ['/cyntp-courses', 'Courses'], ['
 
 const header = active => {
   const a = ([h, t], cls = '') => `<a href="${h}"${cls}${h === active ? ' aria-current="page"' : ''}>${t}</a>`;
-  return `<a class="skip" href="#main">Skip to content</a>
+  return `<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/"><img src="/assets/logo.webp" width="55" height="48" alt="Courses You Need to Play"><span aria-hidden="true">Courses You Need to Play</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -75,7 +75,7 @@ const header = active => {
 const ext = (h, t) => `<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`;
 const FOOTER = `<footer class="site-footer">
   <div class="wrap foot-grid">
-    <div><p class="foot-name">Courses You Need to Play</p><p>Three friends who play a lot of golf and tell you which trips are worth it.</p></div>
+    <div><img src="/assets/logo.webp" width="83" height="72" alt="" loading="lazy"><p class="foot-name">Courses You Need to Play</p><p>Three friends who play a lot of golf and tell you which trips are worth it.</p></div>
     <nav aria-label="Site"><h2>Site</h2><ul>${NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="/cyntp-partner">Partner</a></li></ul></nav>
     <nav aria-label="Destinations" class="foot-dest"><h2>Destinations</h2><ul>${live.map(c => `<li><a href="/destinations/${c.slug}">${esc(c.name)}</a></li>`).join('')}</ul></nav>
     <nav aria-label="Follow"><h2>Follow</h2><ul>${Object.entries(site.social).map(([t, h]) => `<li>${ext(h, t)}</li>`).join('')}<li>${ext(site.newsletter, 'Newsletter')}</li><li><a href="mailto:${site.email}">Email us</a></li></ul></nav>
@@ -84,12 +84,13 @@ const FOOTER = `<footer class="site-footer">
 </footer>`;
 
 const SIGNUP = `<section class="signup" aria-labelledby="signup-h"><div class="wrap signup-in">
-  <div><h2 id="signup-h">Get the newsletter</h2><p>New trips and course reviews by email. Sign up and we'll send you our six favorite golf trips to start.</p></div>
+  <img class="albi" src="/assets/albi.webp" width="900" height="787" alt="" loading="lazy">
+  <div><h2 id="signup-h">Get our top 6 golf trips</h2><p>Sign up and we'll send them right over. After that, you'll get new trips and course reviews by email.</p>
   <form class="signup-form" action="${site.newsletter}" data-fallback="${site.newsletter}" novalidate>
     <label for="signup-email">Email address</label>
     <div class="field"><input id="signup-email" type="email" name="email" autocomplete="email" required><button type="submit">Sign up</button></div>
     <p class="form-msg" role="status"></p>
-  </form>
+  </form></div>
 </div></section>`;
 
 const GA = /^G-[A-Z0-9]+$/.test(site.ga4_id) ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.ga4_id}"></script>
@@ -122,7 +123,7 @@ ${index ? `<link rel="canonical" href="${canonical}">` : '<meta name="robots" co
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="preload" href="/assets/fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}<link rel="stylesheet" href="${CSS}">
 ${GA}
 ${schema.length ? ld({ '@context': 'https://schema.org', '@graph': schema }) : ''}
@@ -143,21 +144,29 @@ ${FOOTER}
 const pic = (url, alt, w, h, { eager = false, cls = '', t } = {}) =>
   `<img src="${esc(img(url, t || `c_fill,w_${w},h_${h}`))}" alt="${esc(alt)}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 
+// Photo tile with the words on the picture. The first tile in a grid is the big one.
 function destCard(c, n, level = 3) {
-  const inner = `${pic(c.hero_image, `${c.name}, ${c.state}`, 800, 534, { eager: n === 0 && level === 2 })}
-    <h${level}>${esc(c.name)}</h${level}>
-    <p class="meta">${[c.state !== c.name && c.state, TYPE[c.type], c.favorite && '<span class="fav">CYNTP Favorite</span>', !c.live && 'Coming Soon'].filter(Boolean).join(' · ')}</p>
-    <p>${esc(c.line)}</p>`;
-  return `<li class="card${c.live ? '' : ' soon'}" data-type="${c.type}">${c.live ? `<a href="/destinations/${c.slug}">${inner}</a>` : inner}</li>`;
+  const big = n === 0;
+  const inner = `${pic(c.hero_image, `${c.name}, ${c.state}`, big ? 1200 : 800, big ? 900 : 600)}
+    <div class="tile-text"><h${level}>${esc(c.name)}</h${level}>
+    <p>${esc(c.line)}</p>
+    <p class="meta">${[c.state !== c.name && c.state, TYPE[c.type], c.favorite && '<span class="fav">CYNTP Favorite</span>', !c.live && 'Coming Soon'].filter(Boolean).join(' · ')}</p></div>`;
+  return `<li class="card tile${big ? ' lead' : ''}${c.live ? '' : ' soon'}" data-type="${c.type}">${c.live ? `<a href="/destinations/${c.slug}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
 }
-const postCard = (p, level = 3) => `<li class="card" data-type="${esc(p.category)}"><a href="/turn/${p.slug}">
-    ${pic(p.image, '', 800, 534)}
-    <h${level}>${esc(p.title)}</h${level}>
-    <p class="meta">${CATEGORY[p.category] || 'The Turn'} · ${fmtDate(p.date)}</p>
-    <p>${esc(p.excerpt)}</p></a></li>`;
+const postCard = (p, level = 3, lead = false) => `<li class="card story${lead ? ' lead' : ''}" data-type="${esc(p.category)}"><a href="/turn/${p.slug}">
+    ${pic(p.image, '', lead ? 1200 : 800, lead ? 800 : 534)}
+    <div><h${level}>${esc(p.title)}</h${level}>
+    <p>${esc(p.excerpt)}</p>
+    <p class="meta">${esc(p.author)}, ${fmtDate(p.date)}</p></div></a></li>`;
+// Full-width photo with the page title on it.
+const photoHero = (src, alt, inner, cls = '') => `<section class="photo-hero${cls}">
+  <picture><source media="(max-width: 700px)" srcset="${esc(img(src, 'c_fill,w_900,h_1000'))}">${pic(src, alt, 1800, 930, { eager: true })}</picture>
+  <div class="wrap">${inner}</div>
+</section>`;
 const filters = (label, opts) => `<div class="filters" role="group" aria-label="${label}">${[['all', 'All'], ...opts].map(([v, t], i) => `<button type="button" data-filter="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`;
 
 /* ── Homepage ── */
+const UP = 'https://res.cloudinary.com/dak67vton/image/upload/';
 const VID = 'https://res.cloudinary.com/dak67vton/video/upload/';
 const VIDFILE = 'v1776690575/Hero_Video_1080_yfmeze';
 const poster = `${VID}so_1,c_limit,w_1600,q_auto,f_jpg/${VIDFILE}.jpg`;
@@ -177,13 +186,13 @@ page({
   </div>
 </section>
 <section class="wrap block">
-  <div class="block-head"><h2>Destination guides</h2><a href="/cyntp-trips">All destinations</a></div>
-  <ul class="grid">${live.slice(0, 9).map((c, i) => destCard(c, i + 1)).join('\n')}</ul>
+  <div class="block-head"><h2>Where to play next</h2><a href="/cyntp-trips">All destinations</a></div>
+  <ul class="tiles">${live.slice(0, 9).map((c, i) => destCard(c, i)).join('\n')}</ul>
 </section>
-<section class="wrap block">
+<section class="dark"><div class="wrap block">
   <div class="block-head"><h2>Latest from The Turn</h2><a href="/cyntp-turn">All posts</a></div>
-  <ul class="grid">${posts.slice(0, 3).map(p => postCard(p)).join('\n')}</ul>
-</section>
+  <ul class="stories">${posts.slice(0, 3).map((p, i) => postCard(p, 3, i === 0)).join('\n')}</ul>
+</div></section>
 ${SIGNUP}`
 });
 
@@ -194,10 +203,11 @@ page({
   desc: `${live.length} golf trip guides from trips we took ourselves: which courses to play, where to stay, what it costs and what to skip.`,
   image: live[0].hero_image,
   schema: [{ '@type': 'CollectionPage', name: 'Golf trip destinations', url: abs('/cyntp-trips'), publisher: ORG, mainEntity: { '@type': 'ItemList', itemListElement: live.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: abs('/destinations/' + c.slug) })) } }],
-  body: `<div class="wrap page-head"><h1>Destinations</h1><p>We have ${live.length} guides up, with ${cards.length - live.length} more on the way. Each one covers the courses, where to stay, what it costs and what to skip.</p></div>
+  bodyClass: 'over',
+  body: `${photoHero(bySlug['gamble-sands'].hero_image, 'Gamble Sands above the Columbia River in Washington', `<h1>Destinations</h1><p>Which courses to play, where to stay, what it costs and what to skip. ${live.length} guides are up and ${cards.length - live.length} more are on the way.</p>`)}
 <section class="wrap block" data-filterable>
   ${filters('Filter destinations by type', Object.entries(TYPE))}
-  <ul class="grid">${cards.map((c, i) => destCard(c, i, 2)).join('\n')}</ul>
+  <ul class="tiles">${cards.map((c, i) => destCard(c, i, 2)).join('\n')}</ul>
 </section>
 <section class="wrap block narrow-note"><h2>Want a trip we haven't covered?</h2><p>Email us at <a href="mailto:${site.email}?subject=Golf%20trip%20question">${site.email}</a> and tell us where your group wants to go.</p></section>`
 });
@@ -232,18 +242,17 @@ for (const c of live) {
     crumbs: [['Home', '/'], ['Destinations', '/cyntp-trips'], [d.name, `/destinations/${d.slug}`]],
     schema: [{ '@type': 'Article', headline: `${d.name} Golf Trip Guide`, description: d.meta_description || d.tagline, image: og(d.hero_image), url: abs(`/destinations/${d.slug}`), mainEntityOfPage: abs(`/destinations/${d.slug}`), author: ORG, publisher: ORG,
       about: { '@type': 'TouristDestination', name: d.name, touristType: 'Golfers', address: { '@type': 'PostalAddress', ...(country === 'US' ? { addressRegion: d.state } : {}), addressCountry: country }, includesAttraction: d.courses.map(k => ({ '@type': 'GolfCourse', name: k.name })) } }],
-    preload: `<link rel="preload" as="image" href="${esc(img(d.hero_image, 'c_fill,w_1600,h_800'))}">\n`,
+    bodyClass: 'over',
     body: `<div class="guide">
-<figure class="guide-hero">${pic(d.hero_image, `${d.name}, ${d.state}`, 1600, 800, { eager: true })}</figure>
-<div class="wrap page-head"><p class="crumb"><a href="/cyntp-trips">Destinations</a></p><h1>${esc(d.name)}</h1><p>${esc(d.tagline)}</p>
-${d.trip_booking_link ? `<p><a class="btn" ${out(d.trip_booking_link)}>${esc(d.trip_booking_text || 'Book the trip')}</a></p>` : ''}</div>
-<dl class="wrap facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+${photoHero(d.hero_image, `${d.name}, ${d.state}`, `<p class="crumb"><a href="/cyntp-trips">Destinations</a></p><h1>${esc(d.name)}</h1><p>${esc(d.tagline)}</p>
+${d.trip_booking_link ? `<p><a class="btn" ${out(d.trip_booking_link)}>${esc(d.trip_booking_text || 'Book the trip')}</a></p>` : ''}`, ' tall')}
+<div class="facts-band"><dl class="wrap facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
 ${section('The Take', paras(d.the_take), ' take')}
 ${section('The Courses', courseHTML + also)}
 ${section('Where to Stay', d.where_to_stay ? paras(d.where_to_stay) + (d.booking_link ? `<p><a ${out(d.booking_link)}>${esc((d.booking_text || 'Book your stay').replace(/\s*→\s*$/, ''))}</a></p>` : '') : '')}
 ${section('The Setup', (d.setup || []).map(s => `<h3>${esc(s.label.toLowerCase().replace(/^\w/, x => x.toUpperCase()))}</h3><p>${esc(s.itinerary)}</p>`).join(''))}
 ${section('Know Before You Go', kb.length ? `<dl class="kbyg">${kb.map(k => `<div><dt>${esc(k.label.toLowerCase().replace(/^\w/, x => x.toUpperCase()))}</dt><dd>${esc(k.value)}</dd></div>`).join('')}</dl>` : '')}
-${section('What to Skip', (d.what_to_skip || []).map(s => `<p><strong>${esc(s.lead)}</strong> ${esc(s.detail)}</p>`).join(''))}
+${section('What to Skip', (d.what_to_skip || []).map(s => `<p><strong>${esc(s.lead)}</strong> ${esc(s.detail)}</p>`).join(''), ' skip')}
 ${d.trip_booking_link ? section('Book this trip', `<p>Our partner Tee Times USA packages the full ${esc(d.name)} trip with lodging, rounds and cart included.</p><p><a class="btn" ${out(d.trip_booking_link)}>${esc(d.trip_booking_text || 'Book the trip')}</a></p>`) : ''}
 ${gallery.length ? `<section class="wrap block"><h2>From the Trip</h2><div class="gallery" data-gallery>${gallery.map((g, i) => `<a href="${esc(img(g.url, 'c_limit,w_1600'))}">${pic(g.url, g.caption || `${d.name} trip photo ${i + 1}`, 600, 600)}</a>`).join('')}</div></section>` : ''}
 </div>
@@ -261,14 +270,14 @@ page({
   desc: `Our 10 favorite golf courses, plus CYNTP ratings and prices for ${courseLine}.`,
   image: top10[0].image,
   schema: [{ '@type': 'ItemList', name: 'CYNTP Top 10 golf courses', url: abs('/cyntp-courses'), itemListElement: top10.map((t, i) => { const c = courseById[t.id]; return { '@type': 'ListItem', position: i + 1, item: { '@type': 'GolfCourse', name: courseName(c.name), image: img(t.image, 'c_fill,w_900,h_600'), address: place(c), review: { '@type': 'Review', author: ORG, reviewBody: t.why, reviewRating: { '@type': 'Rating', ratingValue: c.rating, bestRating: 10, worstRating: 1 } } } }; }) }],
-  body: `<div class="wrap page-head"><h1>Courses</h1><p>We've played ${courseLine}. Our 10 favorites come first, then every one of them with our rating out of 10.</p></div>
+  body: `<div class="dark"><div class="wrap page-head"><h1>Courses</h1><p>We've played ${courseLine}. Here are our 10 favorites, followed by every one of them with our rating out of 10.</p></div>
 <section class="wrap block" aria-labelledby="top10"><h2 id="top10">Our Top 10</h2>
 <ol class="top10">${top10.map((t, i) => { const c = courseById[t.id]; return `<li>
-  ${pic(t.image, t.alt, 900, 600, { eager: i === 0, t: 'q_auto:eco,c_fill,w_900,h_600' })}
-  <div><h3><span class="rank">${i + 1}</span> ${esc(courseName(c.name))}</h3>
-  <p class="meta">${esc(c.state)} · <strong>${stars(c.rating)}</strong></p>
+  <div class="shot">${pic(t.image, t.alt, 900, 600, { eager: i === 0, t: 'q_auto:eco,c_fill,w_900,h_600' })}<p class="rating"><span class="sr">CYNTP rating </span>${stars(c.rating)}</p></div>
+  <div><h3>${i + 1}. ${esc(courseName(c.name))}</h3>
+  <p class="meta">${esc(c.state)}</p>
   <p>${esc(t.why)}</p>
-  ${c.guide ? `<p><a href="/destinations/${c.guide}">${esc(bySlug[c.guide].name)} guide</a></p>` : ''}</div></li>`; }).join('\n')}</ol></section>
+  ${c.guide ? `<p><a href="/destinations/${c.guide}">${esc(bySlug[c.guide].name)} guide</a></p>` : ''}</div></li>`; }).join('\n')}</ol></section></div>
 <section class="wrap block" id="all" aria-labelledby="every"><h2 id="every">Every Course We've Played</h2>
 <p class="list-note">Prices run from $ (cheap) to $$$$$ (save up). Linked courses have a destination guide.</p>
 <form class="list-tools" role="search" onsubmit="return false"><div><label for="q">Search</label><input id="q" type="search" placeholder="Course or city" autocomplete="off"></div>
@@ -285,9 +294,10 @@ page({
   title: 'The Turn: Golf Trip Stories and Course Reviews | CYNTP',
   desc: 'Course reviews, trip recaps and places we want to play next, written by Cameron, Noah and Beau.', image: posts[0]?.image, lastmod: posts[0]?.date,
   schema: [{ '@type': 'Blog', name: 'The Turn', url: abs('/cyntp-turn'), publisher: ORG, blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: abs('/turn/' + p.slug), datePublished: p.date })) }],
-  body: `<div class="wrap page-head"><h1>The Turn</h1><p>Course reviews, trip recaps and places we want to play next.</p></div>
+  bodyClass: 'over',
+  body: `${photoHero(posts.find(p => p.slug.includes('new-zealand'))?.image || posts[0].image, 'Clifftop fairways at Cape Kidnappers in New Zealand', `<h1>The Turn</h1><p>Course reviews, trip recaps and places we can't stop thinking about.</p>`)}
 <section class="wrap block" data-filterable>${filters('Filter posts', usedCats.map(c => [c, CATEGORY[c] + 's']))}
-<ul class="grid">${posts.map(p => postCard(p, 2)).join('\n')}</ul></section>
+<ul class="stories">${posts.map((p, i) => postCard(p, 2, i === 0)).join('\n')}</ul></section>
 ${SIGNUP}`
 });
 for (const p of posts) {
@@ -308,32 +318,31 @@ ${p.image ? pic(p.image, p.title, 1400, 788, { eager: true, cls: 'post-hero' }) 
 <div class="prose">${html}</div>
 ${p.adEnd ? `<aside class="ad">${p.adEnd}</aside>` : ''}
 </article>
-<section class="wrap block"><h2>More from The Turn</h2><ul class="grid">${related.map(r => postCard(r)).join('\n')}</ul></section>
+<section class="dark"><div class="wrap block"><h2>More from The Turn</h2><ul class="grid">${related.map(r => postCard(r)).join('\n')}</ul></div></section>
 ${SIGNUP}`
   });
 }
 
 /* ── About ── */
 const CREW = [
-  ['Cameron Ream', 'cameronream', 'v1777750701/Screenshot_2026-05-02_at_2.37.55_PM_h6lmfa.png', 'Flies the drone and edits the videos. His golf score usually suffers for it.'],
-  ['Noah Miller', 'noahmilly', 'v1777748301/Screenshot_2026-05-02_at_1.57.11_PM_aviwin.png', 'Knows everyone and can talk golf with anyone. Occasionally breaks 80 with a swing that defies all logic.'],
-  ['Beau Jordan', 'beauwjordan', 'v1777749445/Screenshot_2026-05-02_at_2.17.18_PM_q6he6f.png', 'Runs the numbers. He will tell you exactly which courses are worth your money.']
+  ['Cameron Ream', 'cameronream', 'v1777750701/Screenshot_2026-05-02_at_2.37.55_PM_h6lmfa.png', 'The creative eye of the operation. Balancing his golf score with drone shots since day one.'],
+  ['Noah Miller', 'noahmilly', 'v1777748301/Screenshot_2026-05-02_at_1.57.11_PM_aviwin.png', 'The connector. Knows everyone, can talk golf with anyone, and occasionally breaks 80 with a swing that defies all logic.'],
+  ['Beau Jordan', 'beauwjordan', 'v1777749445/Screenshot_2026-05-02_at_2.17.18_PM_q6he6f.png', "Finance brain, golf obsessive. Beau keeps the business side sharp and won't be afraid to tell you exactly which courses are worth your hard earned money."]
 ];
-const UP = 'https://res.cloudinary.com/dak67vton/image/upload/';
 page({
   url: '/cyntp-about', file: 'cyntp-about.html', active: '/cyntp-about',
   title: 'About Cameron, Noah and Beau | Courses You Need to Play',
   desc: `CYNTP is Cameron Ream, Noah Miller and Beau Jordan, three friends who have played and rated ${courses.length} golf courses.`,
   schema: [{ '@type': 'AboutPage', name: 'About Courses You Need to Play', url: abs('/cyntp-about'), mainEntity: { ...ORG, founder: CREW.map(([n, h]) => ({ '@type': 'Person', name: n, sameAs: `https://www.instagram.com/${h}` })) } }],
-  body: `<div class="wrap page-head"><h1>About us</h1><p>We're Cameron, Noah and Beau, three friends who play a lot of golf and tell you whether the trip is worth it.</p></div>
-<section class="wrap about">
-  ${pic(UP + 'v1776047312/Dooks_cryjox.jpg', 'Cameron, Noah and Beau at Dooks Golf Links in Ireland', 1000, 667, { eager: true })}
+  body: `<section class="split"><div><h1>Three friends who play too much golf</h1><p>We're Cameron, Noah and Beau. We play it first, then we tell you whether it's worth your money.</p></div>
+  ${pic(UP + 'v1776047312/Dooks_cryjox.jpg', 'Cameron, Noah and Beau at Dooks Golf Links in Ireland', 1200, 900, { eager: true })}</section>
+<section class="wrap block about-story">
   <div class="prose"><p>We started CYNTP because we kept asking the question every golfer asks: where should we go next? The answers were buried in forums, scattered across review sites, or just plain wrong.</p>
   <p>So we went ourselves. We've played and rated <a href="/cyntp-courses">${courseLine}</a>. We tell you what's great, what's overrated and what to skip.</p>
   <p>We rate on a 1 to 10 scale, and it's a gut call the three of us argue about. Views, fun and design count most, along with whether an average golfer can enjoy the place. Price isn't part of the rating.</p>
   <p>Some of our trips are hosted or sponsored by resorts and travel companies. We list who we work with on the <a href="/cyntp-partner">Partner page</a>.</p></div>
 </section>
-<section class="wrap block"><h2>The crew</h2><ul class="grid crew">${CREW.map(([n, h, i, b]) => `<li class="card">${pic(UP + i, n, 800, 800, { t: 'c_fill,g_north,w_800,h_800' })}<h3>${n}</h3><p>${b}</p><p>${ext('https://www.instagram.com/' + h, '@' + h)}</p></li>`).join('')}</ul></section>`
+<section class="dark"><div class="wrap block"><h2>The crew</h2><ul class="grid crew">${CREW.map(([n, h, i, b]) => `<li class="card">${pic(UP + i, n, 800, 800, { t: 'c_fill,g_north,w_800,h_800' })}<h3>${n}</h3><p>${b}</p><p>${ext('https://www.instagram.com/' + h, '@' + h)}</p></li>`).join('')}</ul></div></section>`
 });
 
 /* ── Partner ── */
@@ -343,20 +352,20 @@ page({
   title: 'Partner With Us | Courses You Need to Play',
   desc: 'Work with CYNTP on course features, hosted trips, gear and sponsorships. More than 300,000 golfers follow us to find their next trip.',
   schema: [{ '@type': 'WebPage', name: 'Partner with CYNTP', url: abs('/cyntp-partner'), publisher: ORG }],
-  body: `<div class="wrap page-head"><h1>Work with us</h1><p>More than 300,000 golfers follow us to figure out where to play next. If you run a course, a resort or a golf brand, we should talk.</p></div>
-<section class="wrap about">
-  ${pic(UP + 'v1775978633/Screenshot_2025-09-23_at_9.27.09_AM_2_plhxci.jpg', 'Hitting a shot at sunset on one of our golf trips', 1000, 667, { eager: true })}
+  bodyClass: 'over',
+  body: `${photoHero(UP + 'v1775978633/Screenshot_2025-09-23_at_9.27.09_AM_2_plhxci.jpg', 'Hitting a shot at sunset beside the ocean', `<h1>Work with us</h1><p>More than 300,000 golfers follow us to figure out where to play next. If you run a course, a resort or a golf brand, we should talk.</p>`)}
+<section class="wrap block about-story">
   <div class="prose"><p>Most of our audience is on Instagram (about 226,000 followers) and TikTok (about 70,000), with longer trip videos on YouTube. They plan golf trips with their friends, and they message us asking where to go.</p>
   <p>We do course and resort features, destination trips, gear, and newsletter and video sponsorships.</p>
   <h2>Get in touch</h2>
   <p>Email <a href="mailto:${site.email}?subject=Partnership">${site.email}</a> with who you are, what you have in mind, and a rough budget and timeline.</p></div>
 </section>
-<section class="wrap block"><h2>Who we've worked with</h2><ul class="names">${PARTNERS.map(p => `<li>${p}</li>`).join('')}</ul></section>`
+<section class="dark"><div class="wrap block"><h2>Who we've worked with</h2><ul class="names">${PARTNERS.map(p => `<li>${p}</li>`).join('')}</ul></div></section>`
 });
 
 /* ── 404 ── */
 page({ url: '/404', file: '404.html', index: false, title: 'Page not found | CYNTP', desc: "We couldn't find that page.",
-  body: `<div class="wrap page-head block"><h1>That one's out of bounds</h1><p>We couldn't find that page. Try the <a href="/cyntp-trips">destinations</a>, the <a href="/cyntp-courses">course list</a> or <a href="/cyntp-turn">The Turn</a>.</p></div>` });
+  body: `<div class="wrap page-head block lost"><img src="/assets/albi.webp" width="900" height="787" alt=""><h1>That one's out of bounds</h1><p>We couldn't find that page. Try the <a href="/cyntp-trips">destinations</a>, the <a href="/cyntp-courses">course list</a> or <a href="/cyntp-turn">The Turn</a>.</p></div>` });
 
 /* ── Sitemap, llms.txt, admin, worker data ── */
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
