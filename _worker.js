@@ -1,4 +1,4 @@
-import { COMING_SOON, POSTS } from './build/generated/routes.mjs';
+import { COMING_SOON, GUIDES, POSTS } from './build/generated/routes.mjs';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -137,6 +137,28 @@ const HOST = 'coursesyouneedtoplay.com';
 
 const redirect = (to, status = 301) => new Response(null, { status, headers: { Location: to } });
 
+/* Pages from the old website. Trip pages go to the matching guide once it's live, otherwise to Destinations. */
+const OLD_PAGES = {
+  '/about': '/cyntp-about',
+  '/contact-us': '/cyntp-partner',
+  '/pages/contact': '/cyntp-partner',
+  '/blog/best-new-golf-course-of-2025': '/cyntp-turn',
+  '/blogs/news': '/cyntp-turn',
+  '/blogs/news/test-blog': '/cyntp-turn',
+};
+const OLD_TRIPS = /^\/(?:golf-trips|pages\/trips)(?:\/(.*))?$/;
+function oldPage(p) {
+  if (Object.hasOwn(OLD_PAGES, p)) return OLD_PAGES[p];
+  const trip = p.match(OLD_TRIPS);
+  if (trip) {
+    const slug = (trip[1] || '').replace(/-golf(-trip)?(-\d+)?$/, '');
+    return GUIDES.includes(slug) ? `/destinations/${slug}` : '/cyntp-trips';
+  }
+  if (/^\/pages\/courses(\/|$)/.test(p)) return '/cyntp-courses';
+  if (/^\/(products|collections)(\/|$)/.test(p)) return '/';
+  return null;
+}
+
 /* Old addresses and the one place each should go. Returns null when the path is already right. */
 function cleanPath(url) {
   let p = url.pathname;
@@ -148,7 +170,7 @@ function cleanPath(url) {
   p = p.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
   if (p !== '/') p = p.replace(/\/+$/, '') || '/';
   const moved = { '/blog': '/cyntp-turn', '/turn': '/cyntp-turn', '/destinations': '/cyntp-trips', '/contact': '/cyntp-partner' };
-  p = moved[p] || p;
+  p = moved[p] || oldPage(p) || p;
   return p === url.pathname ? null : p;
 }
 
@@ -218,7 +240,10 @@ export default {
       const path = cleanPath(url);
       if ((ours && url.origin !== base) || path) {
         const q = path && url.pathname.startsWith('/blog-post') ? '' : url.search;
-        return redirect(base + (path || url.pathname) + q);
+        const r = redirect(base + (path || url.pathname) + q);
+        /* Same one-hour limit as below, so old trip links can move to a guide once it's live. */
+        if (path === '/cyntp-trips' && OLD_TRIPS.test(url.pathname)) r.headers.set('Cache-Control', 'public, max-age=3600');
+        return r;
       }
       /* Guides we haven't written yet. Browsers may only remember this 301 for an hour,
          so nobody is stuck on the redirect once a guide goes live. */

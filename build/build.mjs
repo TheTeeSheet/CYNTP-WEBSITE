@@ -427,6 +427,7 @@ fs.copyFileSync(path.join(ROOT, 'build/vendor/marked.esm.js'), path.join(DIST, '
 write('.assetsignore', '.gitkeep\n');
 fs.mkdirSync(path.join(ROOT, 'build/generated'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'build/generated/routes.mjs'), `// Written by build.mjs. Do not edit.
+export const GUIDES = ${JSON.stringify(cards.filter(c => c.live).map(c => c.slug))};
 export const COMING_SOON = ${JSON.stringify(cards.filter(c => !c.live).map(c => c.slug))};
 export const POSTS = ${JSON.stringify(posts.map(p => p.slug))};
 `);

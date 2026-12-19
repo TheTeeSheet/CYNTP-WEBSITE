@@ -16,6 +16,10 @@ run_worker_first = true
 binding = "CYNTP_DRAFTS_KV"
 id = "d1a3ad8c0f44483dad5a10e5667fcad3"
 
+# Keep Worker logs on after every deploy
+[observability]
+enabled = true
+
 # Partner form emails
 [[send_email]]
 name = "EMAIL"
