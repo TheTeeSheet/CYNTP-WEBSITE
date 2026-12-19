@@ -177,8 +177,8 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
 .lost img{width:min(340px,70vw);background:none;margin-bottom:28px}
 
 /* Newsletter */
-.signup{position:relative;background:var(--green);color:#fff;overflow:hidden}
-.signup-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;background:none}
+.signup{position:relative;isolation:isolate;background:var(--green);color:#fff;overflow:hidden}
+.signup-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;background:none;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity}
 .signup::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(35,88,58,.15),rgba(35,88,58,.75))}
 .signup-in{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,620px);gap:20px clamp(32px,5vw,80px);align-items:center;justify-content:center;padding-block:clamp(40px,5vw,72px)}
 .signup .albi{width:clamp(190px,18vw,250px);background:none}
