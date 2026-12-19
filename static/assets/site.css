@@ -3,7 +3,7 @@
 @font-face{font-family:"Archivo Condensed";src:url(fonts/archivo-condensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
 
-:root{--ink:#0f130f;--paper:#f4f0e8;--sand:#e6dfcf;--green:#23583a;--gold:#d4a055;
+:root{--ink:#0f130f;--paper:#f4f0e8;--sand:#e6dfcf;--green:#23583a;--round:7px;--gold:#d4a055;
   --text:#171c17;--soft:#5d625a;--line:#cfc8b8;--link:#1f5a34;
   --pad:clamp(20px,4vw,56px);--display:"Archivo Condensed","Arial Narrow",sans-serif}
 .dark{--text:#f4f0e8;--soft:#aeb3a8;--line:#353b34;--link:#e3b673;background:var(--ink);color:var(--text)}
@@ -22,6 +22,8 @@ a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 button,input,select{font:inherit;color:inherit;border-radius:0}
+/* One corner size for every button and form box */
+.btn,.inquiry button,input,select,textarea{border-radius:var(--round)}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--pad)}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .skip-link{position:absolute;left:-999px}.skip-link:focus{left:8px;top:8px;background:#fff;color:#171c17;padding:8px 12px;z-index:9}
@@ -190,7 +192,7 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
 .contact-in h2+p{margin-top:18px;font-size:19px;max-width:26em}.band-form a{color:#fff}
 .inquiry{display:grid;gap:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .inquiry input,.inquiry select{border:0}
-textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;border-radius:0;background:#fff;color:#171c17;resize:vertical;display:block}
+textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;background:#fff;color:#171c17;resize:vertical;display:block}
 .inquiry [aria-invalid=true]{outline:3px solid var(--gold);outline-offset:2px}
 .hint{font-size:15px;margin-top:8px;color:#dfe9e1}
 .inquiry button{justify-self:start;border:0;background:var(--gold);color:var(--ink);font-weight:700;font-size:18px;padding:15px 34px;cursor:pointer}
@@ -204,8 +206,8 @@ textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;borde
 .signup .albi{width:clamp(190px,18vw,250px);background:none}
 .signup p{margin-top:14px;max-width:32em;font-size:19px;line-height:1.5}
 .signup label{margin-top:24px}
-.field{display:flex;max-width:520px}.field input{border:0;min-width:0}
-.field button{flex:none;height:52px;padding:0 26px;border:0;background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer}
+.field{display:flex;max-width:520px}.field input{border:0;min-width:0;border-radius:var(--round) 0 0 var(--round)}
+.field button{flex:none;border-radius:0 var(--round) var(--round) 0;height:52px;padding:0 26px;border:0;background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer}
 .field button:hover{background:#e8bb78}
 .signup a{color:#fff}.form-msg:empty{display:none}
 
