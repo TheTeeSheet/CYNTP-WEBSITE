@@ -381,7 +381,7 @@ page({
 const bio = json('data/links.json');
 page({ url: '/links', file: 'links.html', index: false, bare: true, bodyClass: 'links dark', title: 'Links | Courses You Need to Play', desc: `${bio.tagline}.`,
   body: `<div class="links-in"><img class="links-crew" src="/assets/crew-links.webp" width="1200" height="645" alt="Cameron, Noah and Beau on a links course" fetchpriority="high">
-<a class="links-logo" href="/"><img src="/assets/logo.webp" width="55" height="48" alt=""><h1>Courses You Need to Play</h1></a>
+<a class="links-logo" href="/"><h1><img src="/assets/logo-script.webp" width="640" height="466" alt="Courses You Need to Play"></h1></a>
 <p>${esc(bio.tagline)}</p>
 <ul>${bio.links.map(l => `<li><a href="${esc(l.url)}">${esc(l.label)}${l.note ? `<span>${esc(l.note.replace('{courses}', courses.length))}</span>` : ''}</a></li>`).join('')}</ul></div>`
 });

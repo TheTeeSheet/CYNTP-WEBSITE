@@ -266,13 +266,12 @@ textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;backg
 /* Link in bio page */
 .links{min-height:100svh}
 .links-in{width:min(100%,520px);margin-inline:auto;padding:0 20px 36px;text-align:center}
-.links-crew{width:calc(100% + 40px);max-width:none;margin-inline:-20px;background:none;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
-.links-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;color:#fff;text-decoration:none}
-.links-logo img{width:52px;background:none;flex:none}
-.links h1{font-size:min(7vw,38px);line-height:1}
-.links-in>p{margin-top:8px;font-size:clamp(14px,3.75vw,17px);line-height:1.4;color:#fff;text-wrap:balance}
+.links-crew{width:calc(100% + 40px);aspect-ratio:2/1;object-fit:cover;object-position:50% 20%;max-width:none;margin-inline:-20px;background:none;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.links-logo{display:block;width:min(52vw,220px);margin:-4px auto 0;position:relative}
+.links-logo img{background:none}
+.links-in>p{margin-top:12px;font-size:clamp(14px,3.75vw,17px);line-height:1.4;color:#fff;text-wrap:balance}
 .links ul{display:grid;gap:10px;margin-top:18px}
-@media (min-width:561px){.links-in{padding-top:40px}.links-crew{width:100%;margin-inline:0;border-radius:var(--round);-webkit-mask:none;mask:none}.links-logo{margin-top:20px}.links ul{margin-top:24px}}
+@media (min-width:561px){.links-in{padding-top:28px}.links-crew{width:100%;margin-inline:0;border-radius:var(--round);-webkit-mask:none;mask:none}.links-logo{margin-top:24px}.links ul{margin-top:24px}}
 .links li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 20px;text-align:left;line-height:1.25;font-weight:700;color:#fff;text-decoration:none;background:rgba(15,19,15,.82);border:2px solid var(--gold);border-radius:var(--round);transition:background-color .2s,color .2s}
 .links li span{font-size:14px;font-weight:400;color:#d9dbd3;text-align:right}
 .links li a:active,.links li a:focus-visible{background:var(--gold);color:var(--ink)}
