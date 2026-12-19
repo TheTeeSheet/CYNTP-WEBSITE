@@ -334,12 +334,12 @@ page({
   title: 'About Cameron, Noah and Beau | Courses You Need to Play',
   desc: `CYNTP is Cameron Ream, Noah Miller and Beau Jordan, three friends who have played and rated ${courses.length} golf courses.`,
   schema: [{ '@type': 'AboutPage', name: 'About Courses You Need to Play', url: abs('/cyntp-about'), mainEntity: { ...ORG, founder: CREW.map(([n, h]) => ({ '@type': 'Person', name: n, sameAs: `https://www.instagram.com/${h}` })) } }],
-  body: `<section class="split"><div><h1>Three friends who play too much golf</h1><p>We're Cameron, Noah and Beau. We play it first, then we tell you whether it's worth your money.</p></div>
+  body: `<section class="split"><div><h1>Three friends who play too much golf</h1><p>We're Cameron, Noah and Beau. We play it first, then we tell you whether it's worth your money.</p>
+  <p>We started CYNTP because we kept asking the question every golfer asks: where should we go next? The answers were buried in forums, scattered across review sites, or just plain wrong.</p>
+  <p>So we went ourselves. We've played and rated <a href="/cyntp-courses">${courseLine}</a>. We tell you what's great, what's overrated and what to skip.</p></div>
   ${pic(UP + 'v1776047312/Dooks_cryjox.jpg', 'Cameron, Noah and Beau at Dooks Golf Links in Ireland', 1300, 1420, { eager: true, t: 'c_limit,w_1300' })}</section>
 <section class="wrap block about-story">
-  <div class="prose"><p>We started CYNTP because we kept asking the question every golfer asks: where should we go next? The answers were buried in forums, scattered across review sites, or just plain wrong.</p>
-  <p>So we went ourselves. We've played and rated <a href="/cyntp-courses">${courseLine}</a>. We tell you what's great, what's overrated and what to skip.</p>
-  <p>We rate on a 1 to 10 scale, and it's a gut call the three of us argue about. Views, fun and design count most, along with whether an average golfer can enjoy the place. Price isn't part of the rating.</p>
+  <div class="prose"><h2>How we rate courses</h2><p>We rate on a 1 to 10 scale, and it's a gut call the three of us argue about. Views, fun and design count most, along with whether an average golfer can enjoy the place. Price isn't part of the rating.</p>
   <p>Some of our trips are hosted or sponsored by resorts and travel companies. We list who we work with on the <a href="/cyntp-partner">Partner page</a>.</p></div>
 </section>
 <section class="dark"><div class="wrap block"><h2>The crew</h2><ul class="grid crew">${CREW.map(([n, h, i, b]) => `<li class="card">${pic(UP + i, n, 800, 800, { t: 'c_fill,g_north,w_800,h_800' })}<h3>${n}</h3><p>${b}</p><p>${ext('https://www.instagram.com/' + h, '@' + h)}</p></li>`).join('')}</ul></div></section>`
