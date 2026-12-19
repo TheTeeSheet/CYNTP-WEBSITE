@@ -333,7 +333,7 @@ page({
   <p>We rate on a 1 to 10 scale, and it's a gut call the three of us argue about. Views, fun and design count most, along with whether an average golfer can enjoy the place. Price isn't part of the rating.</p>
   <p>Some of our trips are hosted or sponsored by resorts and travel companies. We list who we work with on the <a href="/cyntp-partner">Partner page</a>.</p></div>
 </section>
-<section class="wrap block"><h2>The crew</h2><ul class="grid">${CREW.map(([n, h, i, b]) => `<li class="card">${pic(UP + i, n, 800, 800, { t: 'c_fill,g_north,w_800,h_800' })}<h3>${n}</h3><p>${b}</p><p>${ext('https://www.instagram.com/' + h, '@' + h)}</p></li>`).join('')}</ul></section>`
+<section class="wrap block"><h2>The crew</h2><ul class="grid crew">${CREW.map(([n, h, i, b]) => `<li class="card">${pic(UP + i, n, 800, 800, { t: 'c_fill,g_north,w_800,h_800' })}<h3>${n}</h3><p>${b}</p><p>${ext('https://www.instagram.com/' + h, '@' + h)}</p></li>`).join('')}</ul></section>`
 });
 
 /* ── Partner ── */

@@ -48,6 +48,7 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
 .block{padding-block:clamp(40px,6vw,72px)}
 .block+.block{padding-top:0}
 .block>h2{margin-bottom:24px}
+.block-head a{white-space:nowrap}
 .block-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:24px}
 .page-head{padding-block:clamp(36px,6vw,72px) 0}
 .page-head h1+p,.page-head h1~p{margin-top:16px}
@@ -57,7 +58,8 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
 .card>a{display:block;color:inherit;text-decoration:none}
-.card img{width:100%;margin-bottom:14px}
+.card img{width:100%;margin-bottom:14px;aspect-ratio:3/2;object-fit:cover}
+.crew img{aspect-ratio:1}
 .card h2,.card h3{font-size:21px;letter-spacing:0}
 .card p{margin-top:4px}.card .meta+p{margin-top:8px}
 .card>a:hover :is(h2,h3){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -161,6 +163,8 @@ main>.block:last-child,main>.about:last-child{padding-bottom:clamp(48px,7vw,88px
 }
 @media (max-width:600px){
   .grid,.top10{grid-template-columns:1fr;gap:36px}
+  .filters{gap:0 15px}.filters button{font-size:15.5px}
+  .block-head{gap:12px}.block-head h2{font-size:23px}.block-head a{font-size:15px}
   .hero{min-height:min(74vh,560px)}.hero-copy{padding-block:36px}.hero p{font-size:17px}
   .guide-hero img{height:46vh}
   .top10 li:first-child h3{font-size:23px}
