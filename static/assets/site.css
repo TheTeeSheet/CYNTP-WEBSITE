@@ -54,9 +54,9 @@ button,input,select{font:inherit;color:inherit;border-radius:0}
 .hero>div,.photo-hero>div{position:relative;z-index:1;width:100%;padding-block:110px clamp(32px,5vw,64px)}
 .hero h1{font:400 clamp(52px,7vw,108px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;white-space:nowrap}
 .hero h1 br{display:none}
-/* Gold brush stroke under "You Need" */
+/* Gold marker line under "You Need" */
 .paint{position:relative;display:inline-block}
-.paint::after{content:"";position:absolute;left:-3%;right:-4%;top:90%;height:.29em;background:url(brush.svg) center/100% 100% no-repeat;transform:rotate(-.5deg);animation:paint .7s .25s cubic-bezier(.5,.1,.3,1) both}
+.paint::after{content:"";position:absolute;left:-2%;right:-2%;top:94%;aspect-ratio:600/44;background:url(marker.svg) center/100% 100% no-repeat;animation:paint .7s .25s cubic-bezier(.5,.1,.3,1) both}
 @keyframes paint{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% 0)}}
 .hero{align-items:center}.hero>div{text-align:center;padding-block:96px}
 .hero .btn{background:rgba(10,14,10,.18);color:#fff;box-shadow:inset 0 0 0 2px var(--gold);transition:background-color .2s,color .2s}
