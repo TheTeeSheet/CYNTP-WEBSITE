@@ -335,7 +335,7 @@ page({
   desc: `CYNTP is Cameron Ream, Noah Miller and Beau Jordan, three friends who have played and rated ${courses.length} golf courses.`,
   schema: [{ '@type': 'AboutPage', name: 'About Courses You Need to Play', url: abs('/cyntp-about'), mainEntity: { ...ORG, founder: CREW.map(([n, h]) => ({ '@type': 'Person', name: n, sameAs: `https://www.instagram.com/${h}` })) } }],
   body: `<section class="split"><div><h1>Three friends who play too much golf</h1><p>We're Cameron, Noah and Beau. We play it first, then we tell you whether it's worth your money.</p></div>
-  ${pic(UP + 'v1776047312/Dooks_cryjox.jpg', 'Cameron, Noah and Beau at Dooks Golf Links in Ireland', 1200, 900, { eager: true })}</section>
+  ${pic(UP + 'v1776047312/Dooks_cryjox.jpg', 'Cameron, Noah and Beau at Dooks Golf Links in Ireland', 1300, 1420, { eager: true, t: 'c_limit,w_1300' })}</section>
 <section class="wrap block about-story">
   <div class="prose"><p>We started CYNTP because we kept asking the question every golfer asks: where should we go next? The answers were buried in forums, scattered across review sites, or just plain wrong.</p>
   <p>So we went ourselves. We've played and rated <a href="/cyntp-courses">${courseLine}</a>. We tell you what's great, what's overrated and what to skip.</p>
