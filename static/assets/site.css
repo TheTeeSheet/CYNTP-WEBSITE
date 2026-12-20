@@ -266,7 +266,7 @@ textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;backg
 /* Link in bio page: photo banners with a gold arrow */
 .links{min-height:100svh}
 .links-in{position:relative;width:min(100%,560px);margin-inline:auto;padding:0 18px 40px;text-align:center}
-.links-crew{width:calc(100% + 36px);aspect-ratio:1.5;object-fit:cover;object-position:bottom;max-width:none;margin-inline:-18px;background:none;-webkit-mask:linear-gradient(#000 48%,rgba(0,0,0,.5) 74%,transparent 98%);mask:linear-gradient(#000 48%,rgba(0,0,0,.5) 74%,transparent 98%)}
+.links-crew{width:calc(100% + 36px);aspect-ratio:1.5;object-fit:cover;object-position:bottom;max-width:none;margin-inline:-18px;background:none}
 .links-social{position:relative;display:flex;justify-content:center;gap:10px;margin-top:10px}
 .links-social a{display:grid;place-items:center;width:46px;height:46px;color:#fff;border-radius:var(--round)}
 .links-social svg{fill:currentColor;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
@@ -286,6 +286,9 @@ textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;backg
 .links li span{margin-top:5px;font-size:14px;line-height:1.2;color:#f0cf9c}
 .links li a:is(:active,:focus-visible)::after{box-shadow:inset 0 0 0 3px var(--gold)}
 @media (hover:hover){.links-social a:hover{color:var(--gold)}.links li a:hover::after{box-shadow:inset 0 0 0 3px var(--gold)}.links li a:hover img{transform:scale(1.04)}}
-@media (min-width:561px){.links::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(15,19,15,.25),var(--ink) 92%),url(crew-links-blur.webp) top/cover;opacity:.75}.links{background:none}html:has(.links){background:var(--ink)}
-  .links-crew{--x:linear-gradient(to right,transparent,#000 28%,#000 72%,transparent);--y:linear-gradient(transparent,#000 26%,#000 50%,transparent 96%);-webkit-mask:var(--x),var(--y);-webkit-mask-composite:source-in;mask:var(--x),var(--y);mask-composite:intersect}
-  .links-logo{margin-top:-84px}}
+/* Soft blurred copy of the crew photo behind everything, so the photo has no edges */
+html:has(.links){background:var(--ink)}
+.links{background:none}
+.links::before{content:"";position:fixed;inset:0 0 auto;height:100lvh;z-index:-1;background:linear-gradient(rgba(15,19,15,.25),var(--ink) 92%),url(crew-links-blur.webp) top/cover;opacity:.75}
+.links-crew{--x:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent);--y:linear-gradient(transparent,#000 24%,#000 50%,transparent 96%);-webkit-mask:var(--x),var(--y);-webkit-mask-composite:source-in;mask:var(--x),var(--y);mask-composite:intersect}
+@media (min-width:561px){.links-crew{--x:linear-gradient(to right,transparent,#000 28%,#000 72%,transparent)}.links-logo{margin-top:-84px}}
