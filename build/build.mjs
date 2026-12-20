@@ -388,9 +388,8 @@ const ICON = {
 };
 page({ url: '/links', file: 'links.html', index: false, bare: true, bodyClass: 'links dark', title: 'Links | Courses You Need to Play', desc: `${bio.tagline}.`,
   body: `<div class="links-in"><img class="links-crew" src="/assets/crew-links.webp" width="1200" height="920" alt="Cameron, Noah and Beau on a links course" fetchpriority="high">
-<nav class="links-social" aria-label="Follow us">${Object.entries(site.social).filter(([n]) => ICON[n]).map(([n, u]) => `<a href="${esc(u)}" aria-label="${n}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${ICON[n]}</svg></a>`).join('')}</nav>
 <a class="links-logo" href="/"><h1><img src="/assets/logo-script.webp" width="640" height="466" alt="Courses You Need to Play"></h1></a>
-<p>${esc(bio.tagline).replace('Three friends', '<span class="paint">Three friends</span>')}</p>
+<nav class="links-social" aria-label="Follow us">${Object.entries(site.social).filter(([n]) => ICON[n]).map(([n, u]) => `<a href="${esc(u)}" aria-label="${n}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${ICON[n]}</svg></a>`).join('')}</nav>
 <ul>${bio.links.map(l => `<li><a href="${esc(l.url)}"${l.main ? ' class="main"' : ''}>${bioPhoto(l)}<b>${esc(l.label)}<i aria-hidden="true"></i></b>${l.note ? `<span>${esc(l.note.replace('{courses}', courses.length))}</span>` : ''}</a></li>`).join('')}</ul></div>`
 });
 
