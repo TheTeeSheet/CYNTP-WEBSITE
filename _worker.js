@@ -72,6 +72,30 @@ async function handleDraftsAPI(request, env) {
   return json({ error: 'Method not allowed' }, 405);
 }
 
+/* Asks Cloudflare whether a Turnstile token is real. Returns 'ok', 'bad', or 'down' when we can't find out. */
+async function checkTurnstile(token, request, env) {
+  if (!env.TURNSTILE_SECRET_KEY) { console.error('TURNSTILE_SECRET_KEY is missing'); return 'down'; }
+  if (typeof token !== 'string' || !token || token.length > 2048) return 'bad';
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token, remoteip: request.headers.get('CF-Connecting-IP') || undefined }),
+    });
+    const out = await res.json();
+    if (out.success === true) return 'ok';
+    const codes = out['error-codes'] || [];
+    console.warn('Turnstile refused a signup', codes.join(', '));
+    return codes.some(c => /secret|internal-error/.test(c)) ? 'down' : 'bad';
+  } catch (err) {
+    console.error('Turnstile check failed', err);
+    return 'down';
+  }
+}
+
+/* "/" becomes "home", "/destinations/big-cedar-lodge" becomes "destinations/big-cedar-lodge" */
+const campaign = page => String(page ?? '').toLowerCase().replace(/[^a-z0-9/_-]/g, '').replace(/^\/+|\/+$/g, '').slice(0, 100) || 'home';
+
 async function handleSubscribe(request, env) {
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: CORS });
@@ -87,10 +111,17 @@ async function handleSubscribe(request, env) {
     return addSecurityHeaders(json({ error: 'Invalid request body.' }, 400));
   }
 
-  const email = (body.email || '').trim().toLowerCase();
+  if (!body || typeof body !== 'object') return addSecurityHeaders(json({ error: 'Invalid request body.' }, 400));
+  if (body.referral_note) return addSecurityHeaders(json({ success: true })); // only bots fill the hidden box
+
+  const email = String(body.email || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return addSecurityHeaders(json({ error: 'Invalid email address.' }, 400));
   }
+
+  const human = await checkTurnstile(body.token, request, env);
+  if (human === 'bad') return addSecurityHeaders(json({ error: 'Verification failed.' }, 403));
+  if (human === 'down') return addSecurityHeaders(json({ error: 'Verification is unavailable.' }, 503));
 
   /* ── Beehiiv ─────────────────────────────────────────────────────────── */
   if (env.BEEHIIV_API_KEY && env.BEEHIIV_PUBLICATION_ID) {
@@ -107,6 +138,9 @@ async function handleSubscribe(request, env) {
             email,
             reactivate_existing: true,
             send_welcome_email: true,
+            utm_source: 'website',
+            utm_medium: 'signup-form',
+            utm_campaign: campaign(body.page),
           }),
         }
       );

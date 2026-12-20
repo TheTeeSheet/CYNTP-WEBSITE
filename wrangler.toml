@@ -16,6 +16,11 @@ run_worker_first = true
 binding = "CYNTP_DRAFTS_KV"
 id = "d1a3ad8c0f44483dad5a10e5667fcad3"
 
+# Newsletter bot check (Cloudflare Turnstile). This key is public and the build puts it in the signup form.
+# The matching TURNSTILE_SECRET_KEY is a secret on the Worker and never goes in this file.
+[vars]
+TURNSTILE_SITE_KEY = "0x4AAAAAAG5CXcuEZwObYPQf"
+
 # Keep Worker logs on after every deploy
 [observability]
 enabled = true

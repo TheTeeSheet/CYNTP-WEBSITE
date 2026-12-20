@@ -83,12 +83,18 @@ const FOOTER = `<footer class="site-footer">
   <p class="wrap foot-legal">&copy; ${new Date().getFullYear()} Sharp Golf LLC</p>
 </footer>`;
 
+// Public Turnstile key, kept in wrangler.toml. The environment variable is for local tests with Cloudflare's test keys.
+const TURNSTILE_KEY = process.env.TURNSTILE_SITE_KEY || fs.readFileSync('wrangler.toml', 'utf8').match(/^TURNSTILE_SITE_KEY\s*=\s*"([^"]+)"/m)?.[1];
+if (!TURNSTILE_KEY) throw new Error('TURNSTILE_SITE_KEY is missing from wrangler.toml, so newsletter signups would all be refused');
+
 const SIGNUP = `<section class="signup" aria-labelledby="signup-h"><div class="wrap signup-in">
   <img class="albi" src="/assets/albi.webp" width="900" height="787" alt="" loading="lazy">
   <div><h2 id="signup-h">Get our top 6 golf trips</h2><p>Sign up and we'll send them right over. After that, you'll get new trips and course reviews by email.</p>
   <form class="signup-form" action="${site.newsletter}" data-fallback="${site.newsletter}" novalidate>
     <label for="signup-email">Email address</label>
     <div class="field"><input id="signup-email" type="email" name="email" autocomplete="email" required><button type="submit">Sign up</button></div>
+    <div class="hp" aria-hidden="true"><label for="signup-note">Leave this empty</label><input id="signup-note" type="text" name="referral_note" tabindex="-1" autocomplete="off"></div>
+    <div class="bot-check" data-sitekey="${TURNSTILE_KEY}"></div>
     <p class="form-msg" role="status"></p>
   </form></div>
 </div></section>`;

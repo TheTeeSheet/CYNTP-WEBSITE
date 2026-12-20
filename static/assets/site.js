@@ -48,23 +48,61 @@
     if (q.value || st.value) run();
   }
 
+  // Cloudflare Turnstile, loaded only when a signup form is close to the screen
+  let turnstileScript;
+  const loadTurnstile = () => turnstileScript ||= new Promise((ok, no) => {
+    window.onTurnstile = ok;
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile';
+    s.onerror = () => { turnstileScript = null; no(new Error('Turnstile did not load')); };
+    document.head.append(s);
+  });
+
   // Newsletter signup
-  $$('.signup-form').forEach(f => f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const input = $('input', f), b = $('button', f), msg = $('.form-msg', f);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) { msg.textContent = 'Check that email address and try again.'; input.focus(); return; }
-    b.disabled = true; msg.textContent = '';
-    try {
-      const r = await fetch('/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: input.value.trim() }) });
-      if (!r.ok) throw 0;
-      $('.field', f).hidden = true; $('label', f).hidden = true;
-      msg.textContent = "You're in. Check your inbox.";
-      if (window.gtag) gtag('event', 'newsletter_signup');
-    } catch {
-      b.disabled = false;
-      msg.innerHTML = `That didn't go through. <a href="${f.dataset.fallback}">Sign up here instead</a>.`;
-    }
-  }));
+  $$('.signup-form').forEach(f => {
+    const input = $('input[type=email]', f), b = $('button', f), msg = $('.form-msg', f), box = $('.bot-check', f);
+    let widget;
+    const check = () => loadTurnstile().then(() => {
+      widget ??= turnstile.render(box, {
+        sitekey: box.dataset.sitekey, appearance: 'interaction-only', theme: 'light', size: f.clientWidth < 300 ? 'compact' : 'normal', 'response-field': false,
+        'before-interactive-callback': () => box.classList.add('ask'),
+        'after-interactive-callback': () => box.classList.remove('ask'),
+      });
+    });
+    // Usually ready before anyone hits the button. Allow 15 seconds, or 2 minutes if there's a box to tick.
+    const token = async () => {
+      await Promise.race([check(), new Promise((_, no) => setTimeout(no, 15000))]);
+      for (let t = 0; t < (box.classList.contains('ask') ? 120000 : 15000); t += 200) {
+        const r = turnstile.getResponse(widget);
+        if (r) return r;
+        if (box.classList.contains('ask')) msg.textContent = "Tick the box and we'll finish signing you up.";
+        await new Promise(ok => setTimeout(ok, 200));
+      }
+      throw new Error('No Turnstile token');
+    };
+    const early = () => check().catch(() => {});
+    if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); early(); } }, { rootMargin: '400px' }).observe(f);
+    f.addEventListener('focusin', early, { once: true });
+
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (b.disabled) return;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) { msg.textContent = 'Check that email address and try again.'; input.focus(); return; }
+      b.disabled = true; msg.textContent = '';
+      try {
+        const body = { email: input.value.trim(), referral_note: $('.hp input', f).value, token: await token(), page: location.pathname };
+        const r = await fetch('/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw 0;
+        $('.field', f).hidden = true; $('label', f).hidden = true; box.hidden = true;
+        msg.textContent = "You're in. Check your inbox.";
+        if (window.gtag) gtag('event', 'newsletter_signup');
+      } catch {
+        b.disabled = false;
+        if (widget !== undefined) turnstile.reset(widget); // each token works once
+        msg.innerHTML = `That didn't go through. <a href="${f.dataset.fallback}">Sign up here instead</a>.`;
+      }
+    });
+  });
 
   // Partner form
   $$('.inquiry').forEach(f => f.addEventListener('submit', async e => {
