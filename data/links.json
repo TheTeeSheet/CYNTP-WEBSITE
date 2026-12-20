@@ -32,10 +32,7 @@
    "label": "Merch",
    "url": "https://shop.coursesyouneedtoplay.com",
    "photo": "/assets/links-merch.webp",
-   "size": [
-    1120,
-    1008
-   ]
+   "light": true
   },
   {
    "label": "Work With Us",
