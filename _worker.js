@@ -146,6 +146,7 @@ const OLD_PAGES = {
   '/blogs/news': '/cyntp-turn',
   '/blogs/news/test-blog': '/cyntp-turn',
 };
+const SHOP = 'https://shop.coursesyouneedtoplay.com/';
 const OLD_TRIPS = /^\/(?:golf-trips|pages\/trips)(?:\/(.*))?$/;
 function oldPage(p) {
   if (Object.hasOwn(OLD_PAGES, p)) return OLD_PAGES[p];
@@ -155,7 +156,7 @@ function oldPage(p) {
     return GUIDES.includes(slug) ? `/destinations/${slug}` : '/cyntp-trips';
   }
   if (/^\/pages\/courses(\/|$)/.test(p)) return '/cyntp-courses';
-  if (/^\/(products|collections)(\/|$)/.test(p)) return '/';
+  if (/^\/(products|collections)(\/|$)/.test(p)) return SHOP;
   return null;
 }
 
@@ -238,6 +239,7 @@ export default {
       const ours = url.hostname === HOST || url.hostname.endsWith('.' + HOST);
       const base = ours ? `https://${HOST}` : url.origin;
       const path = cleanPath(url);
+      if (path === SHOP) return redirect(SHOP);
       if ((ours && url.origin !== base) || path) {
         const q = path && url.pathname.startsWith('/blog-post') ? '' : url.search;
         const r = redirect(base + (path || url.pathname) + q);
