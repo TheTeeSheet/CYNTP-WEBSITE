@@ -29,9 +29,13 @@
    "crop": "x_0.001,y_0.3,w_0.8,h_0.508"
   },
   {
-   "label": "Merch Shop",
+   "label": "Merch",
    "url": "https://shop.coursesyouneedtoplay.com",
-   "photo": "/assets/links-merch.webp"
+   "photo": "/assets/links-merch.webp",
+   "size": [
+    1120,
+    1008
+   ]
   },
   {
    "label": "Work With Us",

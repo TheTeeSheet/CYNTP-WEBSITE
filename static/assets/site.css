@@ -279,6 +279,7 @@ textarea{font:inherit;font-size:17px;width:100%;padding:12px 14px;border:0;backg
 .links li a.main::after{box-shadow:inset 0 0 0 3px var(--gold)}
 .links li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:none;transition:transform .35s}
 .links li a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,14,10,.88),rgba(10,14,10,.35) 48%,transparent 80%),linear-gradient(to right,rgba(10,14,10,.5),transparent 60%)}
+.links li a.full::before{background:linear-gradient(to top,rgba(10,14,10,.75),transparent 26%)}
 .links li b,.links li span{position:relative;z-index:2}
 .links li b{display:flex;align-items:center;gap:10px;font:800 clamp(18px,5.9vw,32px)/1 var(--display)}
 .links li i{flex:none;display:grid;place-items:center;width:40px;height:26px;background:var(--gold);border-radius:var(--round)}
