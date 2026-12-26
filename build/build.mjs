@@ -29,8 +29,9 @@ const courseById = Object.fromEntries(courses.map(c => [c.id, c]));
 const NOT_US = ['Scotland', 'Ireland', 'Dominican Republic'];
 const regions = [...new Set(courses.map(c => c.state))].sort();
 const usStates = regions.filter(r => !NOT_US.includes(r)).length;
+const THE = { 'Dominican Republic': 'the Dominican Republic' };
 const abroad = NOT_US.filter(c => courses.some(k => k.state === c)); // only countries we have courses in
-const courseLine = `${courses.length} courses in ${usStates} states, ${abroad.slice(0, -1).join(', ')}${abroad.length > 1 ? ' and ' : ''}${abroad.at(-1)}`;
+const courseLine = `${courses.length} courses in ${usStates} states, ${abroad.slice(0, -1).map(c => THE[c] || c).join(', ')}${abroad.length > 1 ? ' and ' : ''}${THE[abroad.at(-1)] || abroad.at(-1)}`;
 const TYPE = { resort: 'Resort', beach: 'Beach', desert: 'Desert', links: 'Links', parkland: 'Parkland' };
 const CATEGORY = { 'trip-guide': 'Trip guide', 'course-review': 'Course review', lifestyle: 'Lifestyle' };
 const AUTHORS = { Cameron: 'Cameron Ream', Noah: 'Noah Miller', Beau: 'Beau Jordan' };

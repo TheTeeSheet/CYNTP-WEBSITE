@@ -42,6 +42,12 @@
   "why": "Beau made the first hole in one here, on the signature 11th, so we're a little biased. It's tougher than the original Gamble Sands and asks for more accuracy off the tee. The back nine has some of the wildest views we've seen."
  },
  {
+  "id": 152,
+  "image": "/assets/top10-dumbarnie.webp",
+  "alt": "A green framed by dunes and pot bunkers at Dumbarnie Links, with the Firth of Forth behind",
+  "why": "Clive Clark built it in 2020 on the slope above Largo Bay, so the Firth of Forth is in view for much of the round. It already plays like one of the best links in Scotland."
+ },
+ {
   "id": 111,
   "image": "https://res.cloudinary.com/dak67vton/image/upload/v1775978958/sentry_16_datuo0.jpg",
   "alt": "The 16th hole, the Flower Hole, at SentryWorld",
@@ -52,11 +58,5 @@
   "image": "https://res.cloudinary.com/dak67vton/image/upload/v1779670905/Screenshot_2026-05-24_at_8.01.40_PM_lzuvd5.png",
   "alt": "Corales Golf Course at Puntacana Resort",
   "why": "A PGA Tour stop with one of the best ocean stretches we've ever played. The last three holes are called the Devil's Elbow, and they'll make you forget what you shot. Caddies are mandatory. Trust them."
- },
- {
-  "id": 93,
-  "image": "https://res.cloudinary.com/dak67vton/image/upload/v1777752084/Screenshot_2026-05-02_at_3.01.13_PM_vvq1fj.png",
-  "alt": "Black Desert Resort, with fairways running through black lava",
-  "why": "Tom Weiskopf's last design runs straight through a black lava field with red mountains behind it. It doesn't look real in person. The PGA Tour plays here every fall, and you can too."
  }
 ]
