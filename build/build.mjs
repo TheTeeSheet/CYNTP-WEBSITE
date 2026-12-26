@@ -274,6 +274,8 @@ ${SIGNUP}`
 /* ── Courses ── */
 const guideLink = (c, text) => c.post ? `<a href="/turn/${c.post}">${text}</a>` : c.guide && bySlug[c.guide] && isLive(bySlug[c.guide]) ? `<a href="/destinations/${c.guide}">${text}</a>` : text;
 const stars = r => Number(r).toFixed(1);
+// 11 to 20: the highest-rated courses not in the hand-picked Top 10 (ties go alphabetically)
+const next10 = courses.filter(c => !top10.some(t => t.id === c.id)).sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name)).slice(0, 10);
 const place = c => `${c.city}, ${c.state}`;
 page({
   url: '/cyntp-courses', file: 'cyntp-courses.html', active: '/cyntp-courses',
@@ -289,7 +291,9 @@ page({
   <div><h3>${i + 1}. ${esc(courseName(c.name))}</h3>
   <p class="meta">${esc(c.state)}</p>
   <p>${esc(t.why)}</p>
-  ${c.guide ? `<p><a href="/destinations/${c.guide}">${esc(bySlug[c.guide].name)} guide</a></p>` : ''}</div></li>`; }).join('\n')}</ol></section></div>
+  ${c.guide ? `<p><a href="/destinations/${c.guide}">${esc(bySlug[c.guide].name)} guide</a></p>` : ''}</div></li>`; }).join('\n')}</ol>
+<h3 class="next-h">11 to 20</h3>
+<ol class="rows next10" start="11">${next10.map((c, i) => `<li><span class="r-name"><span class="r-num">${i + 11}.</span> ${guideLink(c, esc(courseName(c.name)))}</span><span class="r-city">${esc(c.city)}, ${esc(c.state)}</span><span class="r-rate">${stars(c.rating)}</span><span class="r-price">${c.price}</span></li>`).join('')}</ol></section></div>
 <section class="wrap block" id="all" aria-labelledby="every"><h2 id="every">Every Course We've Played</h2>
 <p class="list-note">Prices run from $ (cheap) to $$$$$ (save up). Tap a linked course to read more about it.</p>
 <form class="list-tools" role="search" onsubmit="return false"><div><label for="q">Search</label><input id="q" type="search" placeholder="Course or city" autocomplete="off"></div>
