@@ -26,10 +26,11 @@ for (const d of dests) if (!cards.some(c => c.slug === d.slug)) cards.push({ slu
 cards.sort((a, b) => b.live - a.live);
 const live = cards.filter(c => c.live);
 const courseById = Object.fromEntries(courses.map(c => [c.id, c]));
-const NOT_US = ['Ireland', 'Dominican Republic'];
+const NOT_US = ['Scotland', 'Ireland', 'Dominican Republic'];
 const regions = [...new Set(courses.map(c => c.state))].sort();
 const usStates = regions.filter(r => !NOT_US.includes(r)).length;
-const courseLine = `${courses.length} courses in ${usStates} states, Ireland and the Dominican Republic`;
+const abroad = NOT_US.filter(c => courses.some(k => k.state === c)); // only countries we have courses in
+const courseLine = `${courses.length} courses in ${usStates} states, ${abroad.slice(0, -1).join(', ')}${abroad.length > 1 ? ' and ' : ''}${abroad.at(-1)}`;
 const TYPE = { resort: 'Resort', beach: 'Beach', desert: 'Desert', links: 'Links', parkland: 'Parkland' };
 const CATEGORY = { 'trip-guide': 'Trip guide', 'course-review': 'Course review', lifestyle: 'Lifestyle' };
 const AUTHORS = { Cameron: 'Cameron Ream', Noah: 'Noah Miller', Beau: 'Beau Jordan' };
@@ -230,7 +231,7 @@ for (const c of live) {
   const fact = (label, ...keys) => { const k = kb.find(x => keys.some(y => x.label.toLowerCase().includes(y))); return k ? [label, k.glance || firstSentence(k.value)] : null; };
   const facts = [['Courses', String(d.courses.length)], fact('Best time', 'best time', 'season'), fact('Fly into', 'fly into', 'airport'), fact('Budget', 'budget', 'cost')].filter(Boolean);
   const section = (h, inner, cls = '') => inner ? `<section class="wrap guide-sec${cls}"><h2>${h}</h2><div>${inner}</div></section>` : '';
-  const country = { Ireland: 'IE', 'Dominican Republic': 'DO' }[d.state] || 'US';
+  const country = { Ireland: 'IE', Scotland: 'GB', 'Dominican Republic': 'DO' }[d.state] || 'US';
   const out = h => `target="_blank" rel="noopener sponsored" href="${esc(fixUrl(h))}"`;
   const courseHTML = d.courses.map(k => {
     const shots = k.images?.length ? k.images : k.image ? [k.image] : [];
