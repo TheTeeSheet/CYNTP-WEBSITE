@@ -912,6 +912,34 @@
   "images": []
  },
  {
+  "id": 143,
+  "name": "World Golf Village — King & Bear",
+  "city": "St. Augustine",
+  "state": "Florida",
+  "rating": 7.2,
+  "price": "$$$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
+  "id": 144,
+  "name": "World Golf Village — Slammer & Squire",
+  "city": "St. Augustine",
+  "state": "Florida",
+  "rating": 7.4,
+  "price": "$$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
   "id": 50,
   "name": "McLemore — Highlands Course",
   "city": "Rising Fawn",
@@ -1038,6 +1066,20 @@
   "images": []
  },
  {
+  "id": 146,
+  "name": "Park Mammoth Resort",
+  "city": "Park City",
+  "state": "Kentucky",
+  "rating": 7.7,
+  "price": "$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
   "id": 60,
   "name": "Grand Traverse Resort — Spruce Run",
   "city": "Acme",
@@ -1077,6 +1119,34 @@
   "guide": "grand-traverse-resort",
   "priceRange": "$90–$160",
   "verdict": "Gary Player design that's a more enjoyable round than The Bear without sacrificing quality. The better of the two for most golfers.",
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
+  "id": 150,
+  "name": "A-Ga-Ming Golf Resort — Sundance",
+  "city": "Kewadin",
+  "state": "Michigan",
+  "rating": 7.7,
+  "price": "$$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
+  "id": 151,
+  "name": "Crystal Mountain — Mountain Ridge",
+  "city": "Thompsonville",
+  "state": "Michigan",
+  "rating": 6.4,
+  "price": "$$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
   "tag": null,
   "social": null,
   "images": []
@@ -1538,6 +1608,20 @@
   "images": []
  },
  {
+  "id": 147,
+  "name": "McCabe Golf Course",
+  "city": "Nashville",
+  "state": "Tennessee",
+  "rating": 5.2,
+  "price": "$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
   "id": 92,
   "name": "Lost Pines Golf Club",
   "city": "Bastrop",
@@ -1689,6 +1773,34 @@
   "guide": "st-george",
   "priceRange": "$60–$100",
   "verdict": "Awesome track in St. George, Utah, and one of the best public courses in the area. The back nine has all the red rock views and some really fun hole layouts. There are houses lining a few of the fairways, but they kind of blend into the landscape, so it didn't bother us the way it might at other courses. The attention to detail shows up everywhere, including the landscaping around the property and the holes themselves. Very well-kept course.",
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
+  "id": 148,
+  "name": "Gladstan Golf Course",
+  "city": "Payson",
+  "state": "Utah",
+  "rating": 6.9,
+  "price": "$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
+  "id": 149,
+  "name": "Hubbard Memorial Golf Course",
+  "city": "Hill AFB",
+  "state": "Utah",
+  "rating": 6.2,
+  "price": "$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
   "tag": null,
   "social": null,
   "images": []
@@ -2106,5 +2218,61 @@
   "images": [
    "https://res.cloudinary.com/dak67vton/image/upload/v1780687413/DSC02081_urgkwy.jpg"
   ]
+ },
+ {
+  "id": 145,
+  "name": "Kapalua — Plantation Course",
+  "city": "Kapalua",
+  "state": "Hawaii",
+  "rating": 8.7,
+  "price": "$$$$$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
+  "id": 152,
+  "name": "Dumbarnie Links",
+  "city": "Upper Largo",
+  "state": "Scotland",
+  "rating": 9.1,
+  "price": "$$$$$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
+  "id": 153,
+  "name": "Crail Golfing Society — Craighead Links",
+  "city": "Crail",
+  "state": "Scotland",
+  "rating": 8.4,
+  "price": "$$$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
+ },
+ {
+  "id": 154,
+  "name": "The Golf House Club, Elie",
+  "city": "Elie",
+  "state": "Scotland",
+  "rating": 8.5,
+  "price": "$$$$",
+  "guide": null,
+  "priceRange": null,
+  "verdict": null,
+  "tag": null,
+  "social": null,
+  "images": []
  }
 ]
