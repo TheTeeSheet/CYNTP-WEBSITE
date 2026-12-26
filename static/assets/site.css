@@ -134,8 +134,7 @@ input,select{width:100%;height:52px;padding:0 14px;border:2px solid var(--ink);b
 #course-list section{display:grid;grid-template-columns:300px minmax(0,1fr);gap:8px 40px;border-top:3px solid var(--ink);padding-top:14px;margin-top:44px}
 #course-list h3{font-size:36px;position:sticky;top:20px;align-self:start;padding-top:4px}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) 220px 56px 74px;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
-.next-h{margin:64px 0 6px;font-size:clamp(24px,2.2vw,30px)}
-.next10{list-style:none}.next10 li{border-color:rgba(244,240,232,.16)}
+.next10{list-style:none;margin-top:56px;border-top:1px solid rgba(244,240,232,.16)}.next10 li{border-color:rgba(244,240,232,.16)}
 .next10 .r-num{color:var(--gold);margin-right:4px}.next10 a{color:inherit}
 .next10 .r-rate{color:var(--gold)}.next10 .r-city,.next10 .r-price{color:rgba(244,240,232,.68)}
 .r-name{font-weight:600}.r-city{color:var(--soft)}.r-rate{font:800 25px/1 var(--display);text-align:right;color:var(--green)}.r-price{color:var(--soft)}

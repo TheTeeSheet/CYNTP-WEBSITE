@@ -292,8 +292,7 @@ page({
   <p class="meta">${esc(c.state)}</p>
   <p>${esc(t.why)}</p>
   ${c.guide ? `<p><a href="/destinations/${c.guide}">${esc(bySlug[c.guide].name)} guide</a></p>` : ''}</div></li>`; }).join('\n')}</ol>
-<h3 class="next-h">11 to 20</h3>
-<ol class="rows next10" start="11">${next10.map((c, i) => `<li><span class="r-name"><span class="r-num">${i + 11}.</span> ${guideLink(c, esc(courseName(c.name)))}</span><span class="r-city">${esc(c.city)}, ${esc(c.state)}</span><span class="r-rate">${stars(c.rating)}</span><span class="r-price">${c.price}</span></li>`).join('')}</ol></section></div>
+<ol class="rows next10" start="11" aria-label="Our next 10">${next10.map((c, i) => `<li><span class="r-name"><span class="r-num">${i + 11}.</span> ${guideLink(c, esc(courseName(c.name)))}</span><span class="r-city">${esc(c.city)}, ${esc(c.state)}</span><span class="r-rate">${stars(c.rating)}</span><span class="r-price">${c.price}</span></li>`).join('')}</ol></section></div>
 <section class="wrap block" id="all" aria-labelledby="every"><h2 id="every">Every Course We've Played</h2>
 <p class="list-note">Prices run from $ (cheap) to $$$$$ (save up). Tap a linked course to read more about it.</p>
 <form class="list-tools" role="search" onsubmit="return false"><div><label for="q">Search</label><input id="q" type="search" placeholder="Course or city" autocomplete="off"></div>
