@@ -275,7 +275,8 @@ ${SIGNUP}`
 const guideLink = (c, text) => c.post ? `<a href="/turn/${c.post}">${text}</a>` : c.guide && bySlug[c.guide] && isLive(bySlug[c.guide]) ? `<a href="/destinations/${c.guide}">${text}</a>` : text;
 const stars = r => Number(r).toFixed(1);
 // 11 to 20: the highest-rated courses not in the hand-picked Top 10 (ties go alphabetically)
-const next10 = courses.filter(c => !top10.some(t => t.id === c.id)).sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name)).slice(0, 10);
+const nextFirst = json('data/next10.json').first.map(id => courseById[id]).filter(c => c && !top10.some(t => t.id === c.id));
+const next10 = [...nextFirst, ...courses.filter(c => !top10.some(t => t.id === c.id) && !nextFirst.includes(c)).sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name))].slice(0, 10);
 const place = c => `${c.city}, ${c.state}`;
 page({
   url: '/cyntp-courses', file: 'cyntp-courses.html', active: '/cyntp-courses',
