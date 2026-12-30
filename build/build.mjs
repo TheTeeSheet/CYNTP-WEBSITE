@@ -49,7 +49,10 @@ const courseName = n => n.replace(/\s+—\s+/g, ': ');
 const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const abs = p => site.url + p;
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
-const og = u => img(u || site.og_image, 'f_jpg,c_fill,w_1200,h_630');
+const og = u => {
+  const src = img(u || site.og_image, 'f_jpg,c_fill,w_1200,h_630');
+  return src?.startsWith('/') ? abs(src) : src;
+};
 
 /* ── Output helpers ── */
 fs.mkdirSync(DIST, { recursive: true });
