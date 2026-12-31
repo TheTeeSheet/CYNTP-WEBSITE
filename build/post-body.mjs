@@ -11,6 +11,7 @@ export function fixUrl(u) {
 }
 
 // Cloudinary resize + compression. Strips any transformation already in the URL first.
+// Local paths such as /assets/photo.webp pass through unchanged.
 export function img(url, t = 'c_limit,w_1200') {
   if (!url || !url.includes('/upload/')) return url;
   const [base, rest] = url.split('/upload/');
