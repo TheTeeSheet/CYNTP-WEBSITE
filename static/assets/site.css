@@ -169,6 +169,22 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
 .post .page-head{max-width:980px}
 .post h1{font-size:clamp(42px,6vw,84px)}
 .post-hero{width:100%;margin:36px 0 48px}
+/* Turn articles */
+.post{padding-inline:0;max-width:none}.post>.page-head,.post>.disclosure{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.post-top{min-height:min(82vh,760px);margin-bottom:clamp(40px,6vw,72px)}.post-top h1{max-width:15em}.post-top .meta{color:#d3d5cb;margin-top:18px}
+.post>.disclosure{max-width:720px;margin:0 auto 28px;padding:0 0 0 12px;box-sizing:content-box}
+.post>.prose{padding-inline:var(--pad);box-sizing:content-box}
+.post .prose>p:first-child{font-size:1.18em;line-height:1.6}
+.post .prose>p:first-child::first-letter{float:left;font:800 4.2em/.82 var(--display);color:var(--green);margin:.06em .1em 0 0}
+.post .prose h2{margin-top:1.9em}.post .prose h2::before{content:"";display:block;width:48px;height:4px;background:var(--gold);margin-bottom:16px}
+.post .prose li::marker{color:var(--gold)}
+.post .prose p:has(>img:only-child){margin-top:1.6em;margin-bottom:.5em}
+@media (min-width:1100px){.post .prose p:has(>img:only-child){margin-inline:-140px}}
+.post .post-link{border:0;background:var(--green);color:var(--paper);padding:22px 26px;border-radius:var(--round);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:17px}
+.post .post-link a{color:var(--ink);background:var(--gold);padding:9px 16px;border-radius:var(--round);text-decoration:none;font-weight:700}
+.post .post-link a::after{content:" →"}.post .post-link a:hover{background:var(--paper)}
+.post .signoff{margin-top:2.4em;padding-top:22px;border-top:2px solid var(--ink);font-size:16px;color:var(--soft)}
+.read-bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none}
 .prose{max-width:720px;margin-inline:auto;font-size:19px;line-height:1.7}
 .post .prose{padding-bottom:clamp(52px,7vw,96px)}
 .prose>*+*{margin-top:1.1em}

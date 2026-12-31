@@ -320,18 +320,19 @@ for (const p of posts) {
   const url = `/turn/${p.slug}`;
   const related = [...posts.filter(x => x.slug !== p.slug && x.category === p.category), ...posts.filter(x => x.slug !== p.slug && x.category !== p.category)].slice(0, 3);
   let html = renderBody(p.body, ALTS);
+  const postMeta = `<p class="meta">By ${esc(p.author)} · <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.readTime ? ` · ${p.readTime} min read` : ''}</p>`;
   if (p.adMid) { const parts = html.split('</p>'); parts.splice(Math.floor(parts.length / 2), 0, `</p><aside class="ad">${p.adMid}</aside><p>`); html = parts.join('</p>'); }
   page({
     url, file: `turn/${p.slug}.html`, active: '/cyntp-turn', type: 'article', lastmod: p.date,
     title: `${p.title} | CYNTP`, desc: p.excerpt || p.title, image: p.image,
     crumbs: [['Home', '/'], ['The Turn', '/cyntp-turn'], [p.title, url]],
     schema: [{ '@type': 'BlogPosting', headline: p.title, description: p.excerpt, image: og(p.image), datePublished: p.date, author: p.author === 'CYNTP' ? ORG : { '@type': 'Person', name: p.author, url: abs('/cyntp-about') }, publisher: ORG, url: abs(url), mainEntityOfPage: abs(url) }],
-    body: `<article class="post">
-<header class="page-head"><p class="crumb"><a href="/cyntp-turn">The Turn</a></p><h1>${esc(p.title)}</h1>
-<p class="meta">By ${esc(p.author)} · <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.readTime ? ` · ${p.readTime} min read` : ''}</p>
-${p.sponsored ? `<p class="disclosure">Sponsored. We made this post with ${esc(p.sponsoredBy || 'a brand partner')}.</p>` : ''}</header>
-${p.image ? pic(p.image, altFor(p.image, p.title), 1400, 788, { eager: true, cls: 'post-hero' }) : ''}
-<div class="prose">${html}</div>
+    body: `<div class="read-bar" aria-hidden="true"></div>
+<article class="post">
+${p.image ? photoHero(p.image, altFor(p.image, p.title), `<p class="crumb"><a href="/cyntp-turn">The Turn</a>${CATEGORY[p.category] ? ` · ${CATEGORY[p.category]}` : ''}</p><h1>${esc(p.title)}</h1>${p.excerpt ? `<p>${esc(p.excerpt)}</p>` : ''}${postMeta}`, ' post-top') : `<header class="page-head"><p class="crumb"><a href="/cyntp-turn">The Turn</a></p><h1>${esc(p.title)}</h1>${postMeta}</header>`}
+${p.sponsored ? `<p class="disclosure">Sponsored. We made this post with ${esc(p.sponsoredBy || 'a brand partner')}.</p>` : ''}
+<div class="prose">${html}
+<p class="signoff">Written by <a href="/cyntp-about">${esc(p.author)}</a>, one of the three friends behind Courses You Need to Play.</p></div>
 ${p.adEnd ? `<aside class="ad">${p.adEnd}</aside>` : ''}
 </article>
 <section class="dark"><div class="wrap block"><h2>More from The Turn</h2><ul class="grid">${related.map(r => postCard(r)).join('\n')}</ul></div></section>

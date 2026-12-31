@@ -14,6 +14,13 @@
     addEventListener('load', () => { v.src = v.canPlayType('video/webm; codecs="vp9"') ? v.dataset.webm : v.dataset.src; v.onerror = () => { v.onerror = null; v.src = v.dataset.src; v.play().catch(() => {}); }; v.oncanplay = () => v.classList.add('on'); v.play().catch(() => {}); });
   }
 
+  // Gold reading bar on Turn articles
+  const bar = $('.read-bar'), art = $('.post .prose');
+  if (bar && art) {
+    const set = () => { const r = art.getBoundingClientRect(); bar.style.transform = `scaleX(${Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))})`; };
+    addEventListener('scroll', set, { passive: true }); set();
+  }
+
   // Card filters
   $$('[data-filterable]').forEach(sec => {
     const btns = $$('[data-filter]', sec);
