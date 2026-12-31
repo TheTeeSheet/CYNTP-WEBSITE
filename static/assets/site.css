@@ -178,8 +178,9 @@ dt{font-weight:700}.facts dt{color:var(--gold)}.facts dd{line-height:1.45;margin
 .post .prose>p:first-child::first-letter{float:left;font:800 4.2em/.82 var(--display);color:var(--green);margin:.06em .1em 0 0}
 .post .prose h2{margin-top:1.9em}.post .prose h2::before{content:"";display:block;width:48px;height:4px;background:var(--gold);margin-bottom:16px}
 .post .prose li::marker{color:var(--gold)}
-.post .prose p:has(>img:only-child){margin-top:1.6em;margin-bottom:.5em}
-@media (min-width:1100px){.post .prose p:has(>img:only-child){margin-inline:-140px}}
+.post .prose p:has(>img){margin-top:2.4em}.post .prose p:has(>img)+*{margin-top:2.2em}
+.post .prose p:has(>img)>em{display:block;margin-top:10px;font-size:15px;color:var(--soft)}
+@media (min-width:1100px){.post .prose p:has(>img){margin-inline:-140px}.post .prose p:has(>img)>em{padding-inline:140px}}
 .post .post-link{border:0;background:var(--green);color:var(--paper);padding:22px 26px;border-radius:var(--round);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:17px}
 .post .post-link a{color:var(--ink);background:var(--gold);padding:9px 16px;border-radius:var(--round);text-decoration:none;font-weight:700}
 .post .post-link a::after{content:" →"}.post .post-link a:hover{background:var(--paper)}
